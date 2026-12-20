@@ -64,8 +64,9 @@ svg{display:block}
 /* hero */
 .hero{min-height:100svh;display:flex;align-items:center;padding:72px 0 0}
 .hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:80px}
-.h1{font:700 clamp(44px,5.6vw,88px)/1.02 var(--disp);letter-spacing:-.04em;max-width:11ch}
-.lead{margin-top:32px;max-width:440px;font-size:20px;color:var(--ink2)}
+.h1{font:700 clamp(48px,7.4vw,124px)/1 var(--disp);letter-spacing:-.045em}
+.h1 mark{background:linear-gradient(transparent 20%,var(--acc) 20%,var(--acc) 88%,transparent 88%);color:inherit;padding:0 .08em;margin:0 -.02em}
+.lead{margin-top:32px;max-width:480px;font-size:20px;color:var(--ink2)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px}
 .bigkey{display:flex;flex-direction:column;align-items:center;gap:40px;perspective:1000px;margin-right:4%}
 .bigkey .cap{display:flex;flex-direction:column;justify-content:space-between;width:340px;height:240px;padding:32px 34px;border-radius:34px;background:var(--card);border:1px solid var(--ln2);box-shadow:0 26px 0 #c3c2bb,0 60px 70px rgba(14,14,16,.16);transform:rotateX(26deg) rotateZ(-10deg);transition:transform .14s var(--ease),box-shadow .14s var(--ease),background .2s;text-align:left}
@@ -332,7 +333,7 @@ svg{display:block}
   .hdr-in{height:64px;gap:12px}
   .brand small{display:none}
   .kc-tab em{display:none}
-  .h1{font-size:8.2vw;max-width:none}
+  .h1{font-size:12vw}
   .hero{min-height:0;padding:128px 0 72px}
   .lead{font-size:18px}
   .cta .btn{flex:1 1 100%;justify-content:center}
@@ -387,8 +388,8 @@ svg{display:block}
   <section class="hero">
     <div class="wrap hero-in">
       <div class="h-tx">
-        <h1 class="h1">Компьютерный клуб на&nbsp;Васильевском</h1>
-        <p class="lead">52 места, мониторы до&nbsp;500&nbsp;Гц, своя кухня и&nbsp;лаунж. Круглосуточно.</p>
+        <h1 class="h1">Выйди в&nbsp;<mark>топ</mark> таблицы</h1>
+        <p class="lead">52 компа, мониторы до&nbsp;500&nbsp;Гц и&nbsp;бургеры, которые хвалят в&nbsp;отзывах. Компьютерный клуб на&nbsp;Васильевском, открыт всегда.</p>
         <div class="cta">
           <a class="btn btn-k" href="#prices">Посчитать игру<svg><use href="#arr"/></svg></a>
           <a class="btn btn-l" href="#tour">3D-тур</a>
@@ -401,7 +402,7 @@ svg{display:block}
   <section class="sec" id="zones">
     <div class="wrap">
       <div class="sh rv">
-        <h2>Схема зала</h2>
+        <h2>Выбери своё место</h2>
         <p>52 места в семи зонах. Наведи на зону на схеме или в таблице — покажем железо и цену. Таблицу можно отсортировать.</p>
       </div>
       <div class="zgrid rv">
@@ -495,8 +496,8 @@ svg{display:block}
   <section class="sec" id="food">
     <div class="wrap">
       <div class="sh rv">
-        <h2>Своя кухня</h2>
-        <p>Не чипсы из автомата. Бургеры, роллы, боулы, паста, крылья и пицца — плюс кальяны и паровые коктейли. Позвать персонал можно кнопкой у места.</p>
+        <h2>Не чипсы из&nbsp;автомата</h2>
+        <p>Своя кухня: бургеры, роллы, боулы, паста, крылья и пицца — плюс кальяны и паровые коктейли. Позвать персонал можно кнопкой у места.</p>
       </div>
       <div class="food rv">
         <figure class="f1"><img src="https://avatars.mds.yandex.net/get-altay/16823151/2a0000019a83803193bdb9f6d50b508fc76f/XXL" alt="Бургер" loading="lazy"><figcaption>Бургер</figcaption></figure>
@@ -512,7 +513,7 @@ svg{display:block}
   <section class="sec" id="lounge">
     <div class="wrap">
       <div class="sh rv">
-        <h2>Лаунж на компанию</h2>
+        <h2>Лаунж на&nbsp;всю пати</h2>
         <p>Отдельная комната: большой стол, диваны, проектор и PS5. Сюда приходят на матчи, фильмы, дни рождения и на мафию по воскресеньям.</p>
       </div>
       <div class="lng rv">
@@ -545,7 +546,7 @@ svg{display:block}
   <section class="sec" id="contacts">
     <div class="wrap">
       <div class="sh rv">
-        <h2>Как дойти</h2>
+        <h2>Ждём на&nbsp;Кораблестроителей</h2>
       </div>
       <div class="cnt rv">
         <div class="mapbox"><iframe data-src="https://yandex.ru/map-widget/v1/?oid=50643010967&ol=biz&z=16" title="TOPTAB на карте" loading="lazy"></iframe></div>
