@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOPTAB — компьютерный клуб на Васильевском · Кораблестроителей, 30</title>
+<meta name="description" content="TOPTAB cyber club: 52 ПК в семи зонах, мониторы до 500 Гц, RTX 5070, своя кухня, кальяны, лаунж с проектором и PS5. Кораблестроителей, 30, круглосуточно. Калькулятор цен по прайсу клуба.">
+<meta name="theme-color" content="#ecebe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Handjet:wght@500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cpath d='M3 24 27 6 97 30 73 50Z' fill='%2319c7e6'/%3E%3Cpath d='M3 24v8l70 32V50ZM73 50 97 30v9L73 64Z' fill='%230e0e10'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#ecebe6;--paper2:#e3e2dc;--card:#f7f7f4;--ink:#0e0e10;--ink2:#4e4e55;--ink3:#86868d;
+  --ln:rgba(14,14,16,.12);--ln2:rgba(14,14,16,.22);
+  --acc:#19c7e6;--acc-d:#0b8fa8;
+  --night:#0d0e11;--night2:#15161a;--nln:rgba(255,255,255,.1);
+  --disp:"Unbounded",sans-serif;--led:"Handjet",monospace;--mono:"JetBrains Mono",monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main,footer{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+svg{display:block}
+.wrap{width:min(1360px,100% - 64px);margin:0 auto}
+::selection{background:var(--acc);color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc-d);outline-offset:3px}
+
+/* keycap */
+.kc{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;min-width:52px;padding:0 12px;border-radius:8px;background:var(--card);border:1px solid var(--ln2);box-shadow:0 3px 0 #b9b8b1;font:600 12px/1 var(--mono);letter-spacing:.06em;color:var(--ink);transition:transform .08s,box-shadow .08s;user-select:none}
+.kc:active,.kc.down{transform:translateY(3px);box-shadow:0 0 0 #b9b8b1}
+.kc em{font:500 12px/1 Inter;letter-spacing:0;color:var(--ink2);font-style:normal}
+.kc-s{height:22px;min-width:0;padding:0 7px;border-radius:5px;font-size:10px;box-shadow:0 2px 0 #b9b8b1;vertical-align:middle}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(236,235,230,.86);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.solid{border-color:var(--ln)}
+.hdr-in{display:flex;align-items:center;gap:32px;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.mk{width:38px;height:27px;color:var(--ink)}
+.brand span{font:700 18px/1 var(--disp);letter-spacing:.02em}
+.brand small{display:block;font:500 10px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--ink3);margin-top:5px}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{font-size:15px;font-weight:500;color:var(--ink2);transition:color .2s}
+.nav a:hover{color:var(--ink)}
+.call{font:600 15px/1 var(--mono);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px;border-radius:12px;font:600 15px/1 Inter;transition:background .2s,color .2s,transform .1s}
+.btn svg{width:18px;height:18px}
+.btn:active{transform:translateY(1px)}
+.btn-a{background:var(--acc);color:var(--ink)}
+.btn-a:hover{background:#3fd6ef}
+.btn-k{background:var(--ink);color:var(--paper)}
+.btn-k:hover{background:#26262b}
+.btn-l{border:1px solid var(--ln2);color:var(--ink)}
+.btn-l:hover{background:rgba(14,14,16,.05)}
+
+/* hero */
+.hero{padding-top:128px}
+.h-meta{display:flex;align-items:center;gap:10px;font:500 13px/1.4 var(--mono);color:var(--ink2)}
+.dot{width:8px;height:8px;border-radius:50%;background:#1fb35a;box-shadow:0 0 0 4px rgba(31,179,90,.18);flex:none}
+.h1{margin-top:28px;font:800 clamp(48px,8.4vw,132px)/.94 var(--disp);letter-spacing:-.035em;text-transform:uppercase}
+.h1 span{display:block}
+.h1 mark{background:linear-gradient(transparent 16%,var(--acc) 16%,var(--acc) 90%,transparent 90%);color:var(--ink);padding:0 .06em;margin-left:-.06em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.h-top{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.bigkey{flex:none;display:flex;flex-direction:column;align-items:center;gap:26px;margin-top:28px;perspective:900px}
+.bigkey .cap{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:270px;height:190px;padding:26px 28px;border-radius:28px;background:var(--card);border:1px solid var(--ln2);box-shadow:0 22px 0 #b9b8b1,0 40px 50px rgba(14,14,16,.18);transform:rotateX(24deg) rotateZ(-8deg);transition:transform .12s var(--ease),box-shadow .12s var(--ease);text-align:left}
+.bigkey .cap b{font:800 64px/1 var(--disp);letter-spacing:-.02em}
+.bigkey .cap svg{width:44px;height:44px;align-self:flex-end;color:var(--ink2)}
+.bigkey:hover .cap{transform:rotateX(20deg) rotateZ(-6deg) translateY(-4px)}
+.bigkey.down .cap{transform:rotateX(24deg) rotateZ(-8deg) translateY(18px);box-shadow:0 4px 0 #b9b8b1,0 12px 20px rgba(14,14,16,.14);background:var(--acc)}
+.bigkey em{font:500 13px/1 var(--mono);color:var(--ink2);font-style:normal}
+.h-row{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-top:40px}
+.lead{max-width:560px;font-size:19px;color:var(--ink2)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.h-photo{position:relative;margin-top:56px;height:min(68vh,640px);min-height:380px}
+.h-photo img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.h-board{position:absolute;right:max(32px,calc((100% - 1360px)/2));bottom:32px;width:360px;padding:20px 22px;border-radius:16px;background:rgba(13,14,17,.88);backdrop-filter:blur(10px);color:#f1f1ee}
+.hb-top{display:flex;justify-content:space-between;align-items:baseline;font:500 12px/1 var(--mono);color:#9a9aa3;text-transform:uppercase;letter-spacing:.12em}
+.hb-top b{font:500 34px/1 var(--led);color:var(--acc);letter-spacing:.02em}
+.hb-row{margin-top:14px;min-height:86px}
+.hb-row .z{display:flex;justify-content:space-between;align-items:baseline}
+.hb-row .z b{font:700 22px/1.1 var(--disp);text-transform:uppercase}
+.hb-row .z span{font:500 30px/1 var(--led);color:var(--acc)}
+.hb-row p{margin-top:8px;font-size:14px;color:#b9b9c1}
+.hb-row .anim{animation:hb .5s var(--ease)}
+@keyframes hb{from{opacity:0;transform:translateY(8px)}}
+.hb-hint{margin-top:14px;padding-top:12px;border-top:1px solid var(--nln);font-size:13px;color:#9a9aa3}
+.hb-hint .kc{background:#26272c;color:#f1f1ee;border-color:#3a3b41;box-shadow:0 2px 0 #000}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--ln)}
+.stats div{padding:28px 24px 30px 0;border-right:1px solid var(--ln);padding-left:24px}
+.stats div:first-child{padding-left:0}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:500 64px/.9 var(--led);letter-spacing:.01em}
+.stats span{display:block;margin-top:8px;font-size:14px;color:var(--ink2)}
+
+/* sections */
+.sec{padding:120px 0}
+.sh{display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,440px);gap:24px;align-items:end;margin-bottom:56px}
+.sh .no{font:500 14px/1 var(--mono);color:var(--ink3);align-self:start;padding-top:14px}
+.sh h2{font:800 clamp(40px,5.6vw,84px)/.95 var(--disp);letter-spacing:-.035em;text-transform:uppercase}
+.sh p{color:var(--ink2);font-size:17px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* zones */
+.zgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+.map,.lb{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:24px}
+.map-h,.lb-h{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ink3)}
+#mapRead{color:var(--ink);text-transform:none;letter-spacing:0;font-size:13px}
+.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:22px}
+.seat{aspect-ratio:1;border-radius:6px;border:1.5px solid var(--ln2);background:transparent;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.seat.z-on{background:var(--ink);border-color:var(--ink);transform:scale(.92)}
+.seat.z-on.hot{background:var(--acc);border-color:var(--acc)}
+.seats .sp{aspect-ratio:1}
+.map-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.map-l button{height:30px;padding:0 10px;border-radius:7px;border:1px solid var(--ln);font:500 12px/1 var(--mono);color:var(--ink2);transition:background .2s,color .2s}
+.map-l button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sort{display:flex;gap:4px;padding:3px;border-radius:9px;background:var(--paper2)}
+.sort button{height:30px;padding:0 12px;border-radius:7px;font:500 12px/1 var(--mono);color:var(--ink2);text-transform:none;letter-spacing:0}
+.sort button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.lbt{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
+.lbt th{text-align:left;font:500 11px/1 var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;padding:0 10px 12px 0}
+.lbt td{padding:13px 10px 13px 0;border-top:1px solid var(--ln);font-size:15px;white-space:nowrap}
+.lbt td:first-child{font:500 22px/1 var(--led);color:var(--ink3);width:36px}
+.lbt td b{font-weight:600}
+.lbt td.num{font:500 24px/1 var(--led)}
+.lbt tr{cursor:pointer;transition:background .2s}
+.lbt tbody tr:hover,.lbt tr.on{background:var(--paper2)}
+.lbt tr.on td:first-child{color:var(--acc-d)}
+.lbt tr.top td:first-child{color:var(--ink)}
+.lbt .hz{display:inline-flex;align-items:center;gap:8px}
+.lbt .bar{display:inline-block;height:6px;border-radius:3px;background:var(--ink);opacity:.85}
+.lbt tr.on .bar{background:var(--acc-d)}
+.zdet{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;margin-top:24px;background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.zd-ph{position:relative;min-height:380px;background:var(--paper2)}
+.zd-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.zd-tx{padding:36px;display:flex;flex-direction:column}
+.lbl{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.zd-tx h3{font:800 40px/1 var(--disp);letter-spacing:-.03em;text-transform:uppercase;margin-top:12px}
+.zd-tx dl{margin:24px 0 28px;border-top:1px solid var(--ln)}
+.zd-tx dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.zd-tx dt{color:var(--ink3)}
+.zd-tx dd{font-weight:500;text-align:right}
+.zd-tx .btn{margin-top:auto;align-self:flex-start}
+
+/* tour */
+.dark{background:var(--night);color:#efefec}
+.dark .sh .no{color:#76767e}
+.dark .sh p{color:#a9a9b2}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--nln);border-radius:20px;overflow:hidden;background:var(--night2)}
+.stage{position:relative;height:min(76vh,720px);min-height:500px;overflow:hidden;cursor:grab}
+.stage:active{cursor:grabbing}
+#tourCv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s}
+#tourCv.on{opacity:1}
+.vtabs{position:absolute;left:20px;top:20px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(13,14,17,.8);backdrop-filter:blur(8px);border:1px solid var(--nln)}
+.vtabs button{height:38px;padding:0 16px;border-radius:9px;font:600 14px/1 Inter;color:#a9a9b2;transition:background .25s,color .25s}
+.vtabs button.on{background:var(--acc);color:var(--ink)}
+.vzoom{position:absolute;left:20px;bottom:20px;z-index:3;display:flex;gap:6px}
+.vzoom button{width:40px;height:40px;border-radius:10px;background:rgba(13,14,17,.8);border:1px solid var(--nln);font:500 20px/1 var(--mono)}
+.vhud{position:absolute;right:20px;bottom:20px;z-index:3;text-align:right;pointer-events:none}
+.vhud span{font:500 12px/1 var(--mono);color:#8a8a93}
+.vhud b{display:block;margin-top:8px;font:800 clamp(24px,2.4vw,38px)/1 var(--disp);letter-spacing:-.02em;text-transform:uppercase}
+.vhud em{display:block;margin-top:10px;font:500 12px/1 var(--mono);color:#76767e;font-style:normal}
+.vload{position:absolute;inset:0;display:grid;place-items:center;font:500 13px/1 var(--mono);color:#8a8a93;transition:opacity .6s}
+.vload.hide{opacity:0;pointer-events:none}
+.pins{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s}
+.pins.on{opacity:1}
+.pin{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:8px;background:rgba(13,14,17,.85);border:1px solid var(--acc);color:var(--acc);font:500 11px/28px var(--mono);text-align:center;pointer-events:auto;transition:background .2s,color .2s,opacity .3s}
+.pin.on,.pin:hover{background:var(--acc);color:var(--ink)}
+.pin.off{opacity:0;pointer-events:none}
+.vcard{position:absolute;z-index:4;width:260px;padding:16px 18px;border-radius:14px;background:var(--card);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.vcard.on{opacity:1}
+.vcard .mono{font:500 11px/1 var(--mono);color:var(--acc-d)}
+.vcard b{display:block;font:700 17px/1.15 var(--disp);margin-top:8px;text-transform:uppercase}
+.vcard ul{list-style:none;margin-top:10px;font-size:14px;color:var(--ink2)}
+.vcard em{display:block;margin-top:8px;font-size:13px;color:var(--ink3);font-style:normal}
+.legend{border-left:1px solid var(--nln);padding:26px;display:flex;flex-direction:column}
+.legend .lh .mono{font:500 12px/1 var(--mono);color:#8a8a93}
+.legend .lh b{display:block;font:800 24px/1.05 var(--disp);letter-spacing:-.02em;text-transform:uppercase;margin-top:10px}
+.legend ol{list-style:none;margin:22px 0;border-top:1px solid var(--nln)}
+.legend li button{display:flex;gap:14px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--nln);transition:color .2s}
+.legend li button i{font:500 12px/20px var(--mono);color:var(--acc);font-style:normal}
+.legend li button span{font-weight:600;font-size:15px}
+.legend li button small{display:block;font-weight:400;font-size:13px;color:#8a8a93}
+.legend li button.on span{color:var(--acc)}
+.legend .btn{margin-top:auto;justify-content:center}
+
+/* calc / receipt */
+.calc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+.grp+.grp{margin-top:28px}
+.gl{display:block;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ln2);font-size:15px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip small{font:500 12px var(--mono);color:var(--acc-d);margin-left:6px}
+.chip.on small{color:var(--acc)}
+.chip:disabled{opacity:.35;pointer-events:none}
+.note{margin-top:28px;font-size:14px;color:var(--ink3)}
+.rcpt{position:sticky;top:96px;background:#fbfbf9;padding:30px 30px 40px;font-family:var(--mono);box-shadow:0 24px 50px rgba(14,14,16,.12);transform:rotate(.6deg);transition:transform .4s var(--ease);
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 12px repeat-x;
+          mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 12px repeat-x}
+.rcpt:hover{transform:rotate(0)}
+.rcpt.bump{animation:bump .35s var(--ease)}
+@keyframes bump{40%{transform:rotate(.6deg) translateY(-6px)}}
+.rc-h{display:flex;align-items:center;gap:10px;padding-bottom:18px;border-bottom:1.5px dashed var(--ln2)}
+.rc-h .mk{width:30px;height:21px;--mark-cut:#fbfbf9}
+.rc-h b{font:700 16px/1 var(--disp)}
+.rc-h span{margin-left:auto;font-size:12px;color:var(--ink3)}
+.rc-l{list-style:none;padding:14px 0;border-bottom:1.5px dashed var(--ln2);font-size:14px}
+.rc-l li{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
+.rc-l li span{color:var(--ink2)}
+.rc-l li.d b{color:var(--acc-d)}
+.rc-t{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px}
+.rc-t>span{font-size:14px;text-transform:uppercase;letter-spacing:.12em}
+.rc-t b small{font:500 28px/1 Inter;margin-left:6px}
+.rc-t b{font:500 72px/.9 var(--led)}
+.rc-s{margin-top:8px;font-size:13px;color:var(--ink2);min-height:20px;text-align:right}
+.rc-s b{color:var(--acc-d)}
+.rc-b{display:grid;gap:10px;margin-top:24px;font-family:Inter}
+.rc-b .btn{justify-content:center}
+.ok{font:500 13px/1 var(--mono);color:#1f9a52;text-align:center;opacity:0;transition:opacity .3s}
+.ok.on{opacity:1}
+
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ac{position:relative;text-align:left;padding:26px;min-height:220px;border-radius:18px;background:var(--card);border:1px solid var(--ln);display:flex;flex-direction:column;overflow:hidden;transition:background .35s,color .35s,border-color .35s,transform .35s var(--ease)}
+.ac:hover{transform:translateY(-3px)}
+.ac .ic{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--paper2);transition:background .35s}
+.ac .ic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6}
+.ac .st{position:absolute;top:26px;right:26px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.ac h3{margin-top:auto;padding-top:24px;font:700 21px/1.15 var(--disp);letter-spacing:-.01em}
+.ac p{margin-top:8px;font-size:15px;color:var(--ink2);transition:color .35s}
+.ac .pr{height:4px;border-radius:2px;background:var(--paper2);margin-top:18px;overflow:hidden}
+.ac .pr i{display:block;height:100%;width:0;background:var(--acc);transition:width .7s var(--ease)}
+.ac.un{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ac.un .ic{background:var(--acc);color:var(--ink)}
+.ac.un p{color:#b5b5bc}
+.ac.un .st{color:var(--acc)}
+.ac.un .pr{background:#2a2a30}
+.ac.un .pr i{width:100%}
+
+/* food */
+.food{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:16px}
+.food figure{position:relative;border-radius:18px;overflow:hidden;background:#111}
+.food img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.food figure:hover img{transform:scale(1.04)}
+.food figcaption{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:8px;background:var(--card);font:500 13px/1 var(--mono)}
+.f1{grid-column:1/6;grid-row:1/5}
+.f2{grid-column:6/10;grid-row:1/3}
+.f3{grid-column:10/13;grid-row:1/3}
+.f4{grid-column:6/9;grid-row:3/5}
+.f5{grid-column:9/13;grid-row:3/5}
+.fq{grid-column:1/13;grid-row:5/7;display:flex;flex-direction:column;justify-content:center;padding:0 8%;border-radius:18px;background:var(--acc)}
+.fq p{font:700 clamp(22px,2.6vw,40px)/1.15 var(--disp);letter-spacing:-.02em}
+.fq footer{margin-top:14px;font:500 13px/1 var(--mono)}
+
+/* lounge */
+.lng{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:260px 260px;gap:16px}
+.lng img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.l1{grid-column:1/8;grid-row:1/3}
+.l2{grid-column:8/13;grid-row:1/2}
+.l3{grid-column:8/10;grid-row:2/3}
+.l-card{grid-column:10/13;grid-row:2/3;border-radius:18px;background:var(--ink);color:var(--paper);padding:22px;display:flex;flex-direction:column}
+.l-card ul{list-style:none;font-size:13.5px}
+.l-card li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #2a2a30}
+.l-card li span{color:#a9a9b2}
+.l-card li b{white-space:nowrap;font-weight:600}
+.l-card .btn{margin-top:auto;height:44px;background:var(--acc);color:var(--ink);justify-content:center}
+
+/* reviews */
+#reviews{padding-top:40px}
+.rate{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;padding-bottom:48px;border-bottom:1px solid var(--ln)}
+.rate .big{font:500 clamp(120px,16vw,230px)/.8 var(--led)}
+.rate p{font-size:20px;color:var(--ink2);max-width:520px;margin-bottom:20px}
+.rate p b{color:var(--ink);font-weight:600}
+.rvw{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.rvw blockquote{padding:26px;border-radius:18px;background:var(--card);border:1px solid var(--ln);display:flex;flex-direction:column}
+.rvw .stars{font:500 20px/1 var(--led);letter-spacing:.2em;color:var(--acc-d)}
+.rvw p{margin-top:14px;font-size:16px}
+.rvw footer{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;font:500 12px/1 var(--mono);color:var(--ink3)}
+.rvw footer b{color:var(--ink)}
+
+/* contacts */
+.cnt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
+.mapbox{border-radius:20px;overflow:hidden;min-height:480px;background:var(--paper2)}
+.mapbox iframe{width:100%;height:100%;min-height:480px;border:0;display:block}
+.c-tx{padding:8px 0}
+.c-tx h3{font:800 34px/1.05 var(--disp);letter-spacing:-.03em;text-transform:uppercase}
+.c-tx dl{margin:26px 0 30px;border-top:1px solid var(--ln)}
+.c-tx dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.c-tx dt{font:500 12px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink3)}
+.c-tx dd a{border-bottom:1px solid var(--ln2)}
+.c-b{display:flex;flex-wrap:wrap;gap:10px}
+
+/* footer keys */
+.foot{padding:80px 0 40px;border-top:1px solid var(--ln)}
+.keys{display:flex;justify-content:center;gap:clamp(6px,1.2vw,18px);padding:0 16px}
+.kx{width:clamp(48px,13vw,190px);height:clamp(52px,13vw,190px);border-radius:clamp(10px,1.6vw,26px);font:800 clamp(26px,7vw,108px)/1 var(--disp);box-shadow:0 clamp(5px,.8vw,12px) 0 #b9b8b1;transition:transform .09s,box-shadow .09s,background .2s}
+.kx:hover{background:#fff}
+.kx.down,.kx:active{transform:translateY(clamp(5px,.8vw,12px));box-shadow:0 0 0 #b9b8b1;background:var(--acc)}
+.f-row{display:flex;justify-content:space-between;margin-top:48px;font:500 12px/1 var(--mono);color:var(--ink3)}
+
+/* TAB overlay */
+.tabov{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:rgba(10,10,12,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .15s}
+.tabov.on{opacity:1;pointer-events:auto}
+.tb{width:min(1080px,100%);max-height:100%;overflow:auto;border-radius:16px;background:rgba(13,14,17,.94);color:#efefec;border:1px solid var(--nln);transform:scale(.98);transition:transform .15s}
+.tabov.on .tb{transform:none}
+.tb-h{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--nln);font:500 12px/1 var(--mono);color:#8a8a93}
+.tb-h .mk{width:30px;height:21px;color:#efefec;--mark-cut:#0d0e11}
+.tb-h b{font:700 15px/1 var(--disp);color:#efefec}
+.tb-x{margin-left:auto}
+.tb table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tb th{text-align:left;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#76767e;padding:14px 16px 10px}
+.tb td{padding:12px 16px;border-top:1px solid var(--nln);font-size:15px;white-space:nowrap}
+.tb td.n{font:500 24px/1 var(--led);color:var(--acc)}
+.tb tr:nth-child(odd) td{background:rgba(255,255,255,.025)}
+.tb tr.me td{background:rgba(25,199,230,.12)}
+.tb-f{display:flex;gap:24px;flex-wrap:wrap;padding:14px 24px;border-top:1px solid var(--nln);font:500 12px/1 var(--mono);color:#8a8a93}
+
+.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,20px);padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--paper);font:500 14px/1.3 Inter;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{color:var(--acc)}
+.mbar{display:none}
+
+/* responsive */
+@media (max-width:1180px){
+  .nav{gap:18px}.call{display:none}
+  .sh{grid-template-columns:60px 1fr}.sh p{grid-column:2}
+  .zgrid,.zdet,.calc,.cnt{grid-template-columns:minmax(0,1fr)}
+  .rcpt{position:relative;top:0}
+  .ach{grid-template-columns:repeat(2,1fr)}
+  .viewer{grid-template-columns:1fr}.legend{border-left:0;border-top:1px solid var(--nln)}
+}
+@media (max-width:900px){
+  .nav{display:none}.kc-tab{margin-left:auto}
+  .h-row{flex-direction:column;align-items:flex-start;gap:28px}
+  .bigkey{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats div{border-bottom:1px solid var(--ln)}
+  .stats div:nth-child(2n){border-right:0}.stats div:nth-child(2n+1){padding-left:0}
+  .stats div:last-child{grid-column:1/-1;border-bottom:0}
+  .h-board{left:16px;right:16px;width:auto;bottom:16px}
+  .rvw{grid-template-columns:1fr}
+  .lng{grid-template-rows:auto;grid-template-columns:1fr 1fr}
+  .lng img{height:240px}
+  .l1{grid-column:1/3;grid-row:auto}.l2,.l3{grid-column:auto;grid-row:auto}
+  .l-card{grid-column:1/3;grid-row:auto}
+  .food{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .f1{grid-column:1/3;grid-row:auto/span 2}.f2,.f3,.f4,.f5{grid-column:auto;grid-row:auto}
+  .fq{grid-column:1/3;grid-row:auto/span 2;padding:24px}
+  .lbt th:nth-child(5),.lbt td:nth-child(5){display:none}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 40px)}
+  .hdr-in{height:64px;gap:12px}
+  .brand small{display:none}
+  .kc-tab em{display:none}
+  .hero{padding-top:100px}
+  .h1{font-size:11.4vw}
+  .h-photo{height:460px;margin-top:40px}
+  .cta{width:100%}.cta .btn{flex:1 1 100%;justify-content:center}
+  #tabBtn2{display:none}
+  .hb-hint{display:none}
+  .stats b{font-size:52px}
+  .sec{padding:84px 0}
+  .sh{grid-template-columns:1fr;gap:14px;margin-bottom:36px}.sh p{grid-column:auto}.sh .no{padding-top:0}
+  .sh h2{font-size:11vw}
+  .map,.lb{padding:18px}
+  .lb-h{flex-wrap:wrap}.sort button{padding:0 9px}
+  .lbt td,.lbt th{padding-right:8px}
+  .lbt th:nth-child(3),.lbt td:nth-child(3){display:none}
+  .lbt td{font-size:14px}
+  .zd-ph{min-height:240px}.zd-tx{padding:24px}.zd-tx h3{font-size:30px}
+  .stage{height:480px;min-height:0}
+  .vhud{display:none}
+  .vtabs{left:12px;right:12px;top:12px}.vtabs button{flex:1;padding:0 6px;font-size:13px}
+  .ach{grid-template-columns:1fr}.ac{min-height:180px}
+  .rcpt{padding:24px 22px 36px;transform:none}
+  .rc-t b{font-size:60px}
+  .rate{grid-template-columns:1fr;gap:16px}
+  .mapbox,.mapbox iframe{min-height:340px}
+  .c-tx dl div{grid-template-columns:96px 1fr}
+  .f-row{flex-direction:column;gap:10px;text-align:center}
+  .foot{padding-bottom:110px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}
+  .mbar a{height:54px;display:grid;place-items:center;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:600}
+  .mbar a.a{background:var(--acc);color:var(--ink)}
+  .tb td,.tb th{padding:10px}
+  .tb th:nth-child(4),.tb td:nth-child(4){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="mark" viewBox="0 0 100 70"><path d="M3 24 27 6 97 30 73 50Z" fill="currentColor"/><path d="M73 50 97 30v9L73 64Z" fill="currentColor" opacity=".55"/><path d="M3 24v8l70 32V50Z" fill="currentColor" opacity=".75"/><path d="M26 13 56 33 86 27" fill="none" stroke="var(--mark-cut,#ecebe6)" stroke-width="5" stroke-linejoin="miter"/></symbol>
+    <symbol id="arr" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="TOPTAB"><svg class="mk"><use href="#mark"/></svg><span>TOPTAB<small>cyber club</small></span></a>
+    <nav class="nav"><a href="#zones">Зоны</a><a href="#tour">3D-тур</a><a href="#prices">Цены</a><a href="#food">Кухня</a><a href="#lounge">Лаунж</a><a href="#contacts">Контакты</a></nav>
+    <button class="kc kc-tab" id="tabBtn" aria-label="Открыть табло зон"><span>TAB</span><em>табло</em></button>
+    <a class="call" href="tel:+79681950533">+7 968 195-05-33</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="h-meta"><span class="dot"></span>Открыто 24/7 · Кораблестроителей, 30 к3 · Васильевский остров</div>
+      <div class="h-top">
+        <h1 class="h1" id="h1"><span>52 ПК.</span><span>До 500 Гц.</span><span><mark>И бургеры.</mark></span></h1>
+        <button class="bigkey" id="bigKey" aria-label="Зажми, чтобы открыть табло зон"><span class="cap"><b>TAB</b><svg viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6M21 5v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><em>Зажми — откроем табло</em></button>
+      </div>
+      <div class="h-row">
+        <p class="lead">Компьютерный клуб на Васильевском: семь зон от GTX&nbsp;1080 до RTX&nbsp;5070 с монитором на 500&nbsp;Гц, своя кухня, кальяны и лаунж с проектором и PS5.</p>
+        <div class="cta">
+          <a class="btn btn-a" href="#prices">Посчитать игру<svg><use href="#arr"/></svg></a>
+          <button class="btn btn-l" id="tabBtn2">Открыть табло <span class="kc kc-s">TAB</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="h-photo">
+      <img src="https://langame.ru/storage/clubs/images/1629304728611d3798a00c5555.webp" alt="Зал TOPTAB: ряды компьютеров с логотипом на экранах">
+      <div class="h-board" id="hBoard">
+        <div class="hb-top"><span>Сейчас в клубе</span><b id="clock">--:--</b></div>
+        <div class="hb-row" id="hbRow"></div>
+        <div class="hb-hint">Зажми <span class="kc kc-s">TAB</span> — покажем всё табло</div>
+      </div>
+    </div>
+    <div class="wrap stats">
+      <div><b>52</b><span>компьютера в 7 зонах</span></div>
+      <div><b>500</b><span>Гц — самый быстрый монитор</span></div>
+      <div><b>4,9</b><span>339 оценок на Яндексе</span></div>
+      <div><b>24/7</b><span>без выходных</span></div>
+      <div><b>1 Гбит</b><span>интернет в каждой зоне</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="zones">
+    <div class="wrap">
+      <div class="sh rv">
+        <span class="no">01</span>
+        <h2>Схема зала</h2>
+        <p>52 места в семи зонах. Наведи на зону на схеме или в таблице — покажем железо и цену. Таблицу можно отсортировать.</p>
+      </div>
+      <div class="zgrid rv">
+        <div class="map">
+          <div class="map-h"><span>План мест</span><span id="mapRead">Наведи на зону</span></div>
+          <div class="seats" id="seats"></div>
+          <div class="map-l" id="mapLegend"></div>
+        </div>
+        <div class="lb">
+          <div class="lb-h">
+            <span>Сортировать</span>
+            <div class="sort" id="sort"><button data-k="hz" class="on">Гц</button><button data-k="gpu">Видеокарта</button><button data-k="price">Цена</button><button data-k="pcs">Мест</button></div>
+          </div>
+          <table class="lbt"><thead><tr><th>#</th><th>Зона</th><th>Мест</th><th>Видеокарта</th><th>Монитор</th><th>₽/ч</th></tr></thead><tbody id="lbBody"></tbody></table>
+        </div>
+      </div>
+      <div class="zdet rv" id="zdet">
+        <div class="zd-ph"><img id="zdImg" alt=""></div>
+        <div class="zd-tx">
+          <span class="lbl" id="zdLbl"></span>
+          <h3 id="zdT"></h3>
+          <dl id="zdSpec"></dl>
+          <button class="btn btn-k" id="zdGo">Посчитать эту зону<svg><use href="#arr"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="tour">
+    <div class="wrap">
+      <div class="sh rv">
+        <span class="no">02</span>
+        <h2>Зайди заранее</h2>
+        <p>Общий зал, комната Luxe Duo и лаунж в 3D. Тяни, чтобы вращать, жми на точки — покажем, что где стоит.</p>
+      </div>
+      <div class="viewer rv">
+        <div class="stage" id="stage">
+          <canvas id="tourCv"></canvas>
+          <div class="pins" id="pins"></div>
+          <div class="vtabs" id="vtabs"><button data-r="hall" class="on">Общий зал</button><button data-r="duo">Luxe Duo</button><button data-r="lounge">Лаунж</button></div>
+          <div class="vzoom"><button id="zIn" aria-label="Приблизить">+</button><button id="zOut" aria-label="Отдалить">−</button></div>
+          <div class="vcard" id="vcard"></div>
+          <div class="vhud"><span id="vwhere"></span><b id="vname"></b><em>тяни — вращать · точки — детали</em></div>
+          <div class="vload" id="vload">Собираем клуб…</div>
+        </div>
+        <aside class="legend" id="legend"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="prices">
+    <div class="wrap">
+      <div class="sh rv">
+        <span class="no">03</span>
+        <h2>Чек до игры</h2>
+        <p>Весь прайс клуба в одном месте. Выбери зону и пакет — чек посчитается сам. Чем дольше играешь, тем дешевле час: до −50% ночью.</p>
+      </div>
+      <div class="calc rv">
+        <div class="ctl">
+          <div class="grp"><span class="gl">Зона</span><div class="chips" id="cZone"></div></div>
+          <div class="grp" id="gDay"><span class="gl">День</span><div class="chips" id="cDay"><button class="chip" data-v="wd">Будни</button><button class="chip" data-v="we">Выходные</button></div></div>
+          <div class="grp" id="gPkg"><span class="gl">Пакет</span><div class="chips" id="cPkg"></div></div>
+          <div class="grp" id="gHrs" hidden><span class="gl">Часов</span><div class="chips" id="cHrs"></div></div>
+          <div class="grp" id="gPpl" hidden><span class="gl">Гостей</span><div class="chips" id="cPpl"></div></div>
+          <div class="grp" id="gDep" hidden><span class="gl">Депозит</span><div class="chips" id="cDep"><button class="chip" data-v="0">Без депозита</button><button class="chip" data-v="1">3000 ₽ с человека</button><button class="chip" data-v="2">30 000 ₽ на компанию</button></div></div>
+          <p class="note">Вечер — 19:00–00:00, ночь — 00:00–10:00. Цены из прайса клуба, итог уточняй у администратора.</p>
+        </div>
+        <div class="rcpt" id="rcpt">
+          <div class="rc-h"><svg class="mk"><use href="#mark"/></svg><b>TOPTAB</b><span id="rcNo">ЧЕК №0001</span></div>
+          <ul class="rc-l" id="rcLines"></ul>
+          <div class="rc-t"><span>Итого</span><b><span id="rcSum">0</span><small>₽</small></b></div>
+          <div class="rc-s" id="rcSave"></div>
+          <div class="rc-b">
+            <a class="btn btn-a" id="rcBook" href="https://t.me/toptabadmin" target="_blank" rel="noopener">Забронировать в Telegram<svg><use href="#arr"/></svg></a>
+            <button class="btn btn-l" id="rcCopy">Скопировать заявку</button>
+            <span class="ok" id="rcOk">Скопировано — отправь админу</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="promo">
+    <div class="wrap">
+      <div class="sh rv">
+        <span class="no">04</span>
+        <h2>Ачивки клуба</h2>
+        <p>Акции и бонусы. Нажми на карточку, чтобы разблокировать.</p>
+      </div>
+      <div class="ach rv" id="ach"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="food">
+    <div class="wrap">
+      <div class="sh rv">
+        <span class="no">05</span>
+        <h2>Своя кухня</h2>
+        <p>Не чипсы из автомата. Бургеры, роллы, боулы, паста, крылья и пицца — плюс кальяны и паровые коктейли. Позвать персонал можно кнопкой у места.</p>
+      </div>
+      <div class="food rv">
+        <figure class="f1"><img src="https://avatars.mds.yandex.net/get-altay/16823151/2a0000019a83803193bdb9f6d50b508fc76f/XXL" alt="Бургер" loading="lazy"><figcaption>Бургер</figcaption></figure>
+        <figure class="f2"><img src="https://avatars.mds.yandex.net/get-altay/16166099/2a0000019a838031b35f45204437a0fea6a6/XXL" alt="Бургер, боул и роллы" loading="lazy"><figcaption>Сет на компанию</figcaption></figure>
+        <figure class="f3"><img src="https://avatars.mds.yandex.net/get-altay/15709664/2a0000019a838030e7ee7366b341f5656a88/XXL" alt="Роллы" loading="lazy"><figcaption>Роллы</figcaption></figure>
+        <figure class="f4"><img src="https://avatars.mds.yandex.net/get-altay/16914582/2a0000019a83803172d2b7b772ff40fb5b09/XXL" alt="Паста с креветками" loading="lazy"><figcaption>Паста с креветками</figcaption></figure>
+        <figure class="f5"><img src="https://avatars.mds.yandex.net/get-altay/4439632/2a00000178a90a4b080588a0d5f976f6dc42/XXL" alt="Кальяны" loading="lazy"><figcaption>Кальяны</figcaption></figure>
+        <blockquote class="fq"><p>«Отличная кухня — бургеры лучше, чем в некоторых кафе и ресторанах»</p><footer>Юрий Г., отзыв на Яндекс Картах</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lounge">
+    <div class="wrap">
+      <div class="sh rv">
+        <span class="no">06</span>
+        <h2>Лаунж на компанию</h2>
+        <p>Отдельная комната: большой стол, диваны, проектор и PS5. Сюда приходят на матчи, фильмы, дни рождения и на мафию по воскресеньям.</p>
+      </div>
+      <div class="lng rv">
+        <img class="l1" src="https://avatars.mds.yandex.net/get-altay/15042938/2a0000019a83499b798e740da550f8717619/XXXL" alt="Лаунж с проектором" loading="lazy">
+        <img class="l2" src="https://avatars.mds.yandex.net/get-altay/15251677/2a0000019a834995ea97051fba9998bae09a/XXL" alt="Стол в лаунже" loading="lazy">
+        <img class="l3" src="https://avatars.mds.yandex.net/get-altay/16439251/2a0000019a8349a26056fff2b4547cc1cb0e/XXL" alt="Игра в мафию" loading="lazy">
+        <div class="l-card">
+          <ul>
+            <li><span>Без депозита</span><b>от 1500 ₽/ч</b></li>
+            <li><span>Депозит 3000 ₽ с человека</span><b>1500 ₽/ч</b></li>
+            <li><span>Депозит 30 000 ₽</span><b>1000 ₽/ч</b></li>
+            <li><span>Мафия по воскресеньям</span><b>750 ₽</b></li>
+          </ul>
+          <a class="btn btn-k" href="#prices" id="lGo">Посчитать лаунж<svg><use href="#arr"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="rate rv">
+        <div class="big">4,9</div>
+        <div><p><b>339 оценок и 185 отзывов</b> на Яндекс Картах, значок «Хорошее место 2026».</p><a class="btn btn-l" href="https://yandex.ru/maps/org/toptab/50643010967/reviews/" target="_blank" rel="noopener">Все отзывы<svg><use href="#arr"/></svg></a></div>
+      </div>
+      <div class="rvw rv" id="rvw"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacts">
+    <div class="wrap">
+      <div class="sh rv">
+        <span class="no">07</span>
+        <h2>Как дойти</h2>
+      </div>
+      <div class="cnt rv">
+        <div class="mapbox"><iframe data-src="https://yandex.ru/map-widget/v1/?oid=50643010967&ol=biz&z=16" title="TOPTAB на карте" loading="lazy"></iframe></div>
+        <div class="c-tx">
+          <h3>ул. Кораблестроителей, 30&nbsp;к3</h3>
+          <dl>
+            <div><dt>Метро</dt><dd>Приморская, 1,2 км</dd></div>
+            <div><dt>Остановка</dt><dd>Новосмоленская наб. / ул. Кораблестроителей, 250 м</dd></div>
+            <div><dt>Режим</dt><dd>Круглосуточно</dd></div>
+            <div><dt>Телефон</dt><dd><a href="tel:+79681950533">+7 (968) 195-05-33</a></dd></div>
+            <div><dt>Бронь</dt><dd><a href="https://t.me/toptabadmin" target="_blank" rel="noopener">Telegram @toptabadmin</a></dd></div>
+            <div><dt>Оплата</dt><dd>Наличные, карта, СБП</dd></div>
+          </dl>
+          <div class="c-b">
+            <a class="btn btn-a" href="https://yandex.ru/maps/org/toptab/50643010967/" target="_blank" rel="noopener">Маршрут<svg><use href="#arr"/></svg></a>
+            <a class="btn btn-l" href="https://t.me/toptabgaming" target="_blank" rel="noopener">Канал</a>
+            <a class="btn btn-l" href="https://vk.ru/toptabclub" target="_blank" rel="noopener">ВКонтакте</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="keys" id="keys"><button class="kc kx">T</button><button class="kc kx">O</button><button class="kc kx">P</button><button class="kc kx">T</button><button class="kc kx">A</button><button class="kc kx">B</button></div>
+  <div class="wrap f-row"><span>TOPTAB cyber club · Санкт-Петербург</span><span>Нажми на клавиши</span></div>
+</footer>
+
+<div class="tabov" id="tabov" aria-hidden="true">
+  <div class="tb">
+    <div class="tb-h"><svg class="mk"><use href="#mark"/></svg><b>TOPTAB</b><span>Кораблестроителей, 30 · 24/7</span><span class="tb-x">Отпусти TAB или нажми Esc</span></div>
+    <table><thead><tr><th>Зона</th><th>Мест</th><th>Видеокарта</th><th>Процессор</th><th>Монитор</th><th>₽/ч будни</th><th>₽/ч вых.</th></tr></thead><tbody id="tbBody"></tbody></table>
+    <div class="tb-f"><span>PS5 — 500 ₽/ч на двоих</span><span>Лаунж — от 1000 ₽/ч</span><span>Интернет &gt;1 Гбит</span></div>
+  </div>
+</div>
+
+<div class="mbar"><a href="tel:+79681950533">Позвонить</a><a href="#prices" class="a">Цены</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString("ru-RU");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const YA = (p, s = "XXL") => `https://avatars.mds.yandex.net/get-altay/${p}/${s}`;
+const LG = f => `https://langame.ru/storage/clubs/images/${f}.webp`;
+
+/* ===== Данные: langame.ru (железо) и прайс клуба (январь 2026) ===== */
+/* пакеты: 1, 3, 5, 12 часов, вечер 19–00 (5 ч), ночь 00–10 (10 ч) */
+const ZONES = {
+  std:  {name:"Общая",     pcs:20, gpu:"GTX 1080",         g:1, cpu:"Intel Core i7-8700",   ram:"32 ГБ DDR4", mon:"BenQ 24″", hz:144, kb:"Logitech",     hs:"Dark Project", img:LG("1629304728611d3798c8da85"),
+        wd:{1:130,3:350,5:550,12:940,ev:455,n:650},   we:{1:150,3:410,5:640,12:1080,ev:525,n:750}},
+  cyber:{name:"Кибер",     pcs:10, gpu:"RTX 4060 Ti",      g:3, cpu:"Intel Core i7-12700F", ram:"32 ГБ DDR5", mon:"Alienware 24″", hz:360, kb:"Dark Project", hs:"Logitech", img:YA("16325379/2a0000019a8349a1b56de7ef76bcf6c8a070"),
+        wd:{1:220,3:600,5:930,12:1585,ev:770,n:1100}, we:{1:240,3:650,5:1030,12:1745,ev:845,n:1210}},
+  prime:{name:"Prime",     pcs:10, gpu:"RTX 4070 Super",   g:4, cpu:"Intel Core i5-13600KF", ram:"32 ГБ DDR5", mon:"BenQ 24″", hz:240, kb:"Dark Project", hs:"Logitech", img:YA("16418365/2a0000019a83499bc615148195b3675da26b"),
+        wd:{1:250,3:680,5:1060,12:1800,ev:845,n:1250}, we:{1:270,3:730,5:1150,12:1940,ev:945,n:1350}},
+  ultra:{name:"Ultra",     pcs:5,  gpu:"RTX 5070",         g:5, cpu:"Intel Core i5-14600KF", ram:"32 ГБ DDR5", mon:"BenQ 27″", hz:240, kb:"Dark Project", hs:"Dark Project", img:YA("20245311/2a0000019cdb7eb3bd6def7734253372c56d"),
+        wd:{1:270,3:730,5:1215,12:1945,ev:945,n:1350}, we:{1:290,3:785,5:1310,12:2090,ev:1015,n:1450}},
+  luxe: {name:"Luxe",      pcs:4,  gpu:"RTX 2070",         g:2, cpu:"Intel Core i7-9700",   ram:"32 ГБ DDR4", mon:"BenQ 27″", hz:240, kb:"Dark Project", hs:"Logitech", img:YA("16451045/2a0000019a8349958601e96ae0bfcadc4081"),
+        wd:{1:185,3:490,5:780,12:1320,ev:530,n:925},  we:{1:200,3:535,5:850,12:1440,ev:665,n:1000}},
+  duo:  {name:"Luxe Duo",  pcs:2,  gpu:"RTX 5070",         g:5, cpu:"Intel Core i5-14600KF", ram:"32 ГБ DDR5", mon:"Acer 24″", hz:400, kb:"Dark Project", hs:"Logitech", img:YA("16480821/2a0000019a834a1529056124201a7ba84700"),
+        wd:{1:315,3:850,5:1340,12:2270,ev:1050,n:1575}, we:{1:325,3:880,5:1390,12:2340,ev:1085,n:1660}},
+  solo: {name:"Luxe Solo", pcs:1,  gpu:"RTX 5070",         g:5, cpu:"Intel Core i5-14600KF", ram:"32 ГБ DDR5", mon:"ASUS 24″", hz:500, kb:"Dark Project", hs:"Logitech", img:YA("16130837/2a0000019a834a155c96612486dbdc8546c9"),
+        wd:{1:335,3:910,5:1430,12:2420,ev:1120,n:1680}, we:{1:360,3:965,5:1520,12:2575,ev:1190,n:1785}}
+};
+const ZK = Object.keys(ZONES);
+const PKG = [["1","1 час"],["3","3 часа"],["5","5 часов"],["12","12 часов"],["ev","Вечер 19–00"],["n","Ночь 00–10"]];
+const HRS = {1:1,3:3,5:5,12:12,ev:5,n:10};
+const LOUNGE = [{1:2500,3:2000,5:1500}, 1500, 1000];
+const ACH = [
+  {t:"Пар — и час в подарок", p:"Купи паровой коктейль и получи час игры бесплатно. Кроме лаунжа", i:'<path d="M6 10h12l-1.5 10h-9z"/><path d="M9 7c0-1.2 1.2-1.2 1.2-2.4M13.5 7c0-1.2 1.2-1.2 1.2-2.4"/>'},
+  {t:"Ночь за 300", p:"Ночной пакет в общей зоне по будням — 300 ₽", i:'<path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/>'},
+  {t:"Ночь + френчдог", p:"Ночной пакет с френчдогом. Не действует в общей зоне по будням", i:'<path d="M3.5 12c0-2 2-3 4-3h9c2 0 4 1 4 3s-2 3-4 3h-9c-2 0-4-1-4-3z"/><path d="M7 12h10"/>'},
+  {t:"Такси за наш счёт", p:"Компенсируем дорогу на такси или каршеринге, до 300 ₽", i:'<path d="M5 16v-4l2-5h10l2 5v4z"/><path d="M5 16v2.5M19 16v2.5M8 13h.01M16 13h.01"/>'},
+  {t:"Привёл друга", p:"Получай бонусы с пополнений друга, которого привёл в клуб", i:'<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .8 3 2.6 3 5"/>'},
+  {t:"Мафия по воскресеньям", p:"Игра в лаунже каждое воскресенье — 750 ₽. Подробности у администратора", i:'<path d="M4 8c3-2 13-2 16 0 0 6-4 9.5-8 9.5S4 14 4 8z"/><path d="M8 11.5h2.5M13.5 11.5H16"/>'}
+];
+const REVIEWS = [
+  ["Давно хожу сюда — впечатления только положительные. Компьютеры и девайсы в хорошем состоянии, а если что-то не так, админы помогают с первого раза", "Данил"],
+  ["Праздновал день рождения на 10 человек: сняли Prime и лаунж. Отличная кухня, персонал шёл навстречу во всём, хорошие кальяны и компы", "Юрий Г."],
+  ["Арендовали лаунж посмотреть матч. Места хватило всей компании, заказали кальяны, крылышки и пиццу — вкусно и сытно", "Кирилл Павлов"],
+  ["Были проблемы с микрофоном и античитом в кибер-зоне — админ быстро всё решил, пересадил в зону получше и ещё дал бургер", "Максим"],
+  ["Можно играть, есть, курить кальян и смотреть фильмы в отдельных зонах. Любим приходить сюда с мужем", "Марина Х."],
+  ["Атмосферное место с удобным расположением. Хорошее железо и сытная кухня — отлично для большой компании", "Yana D."]
+];
+/* ================================================================= */
+
+/* header, clock */
+addEventListener("scroll", () => $("#hdr").classList.toggle("solid", scrollY > 20), {passive:true});
+const clk = () => $("#clock").textContent = new Intl.DateTimeFormat("ru-RU", {hour:"2-digit", minute:"2-digit", timeZone:"Europe/Moscow"}).format(new Date());
+clk(); setInterval(clk, 15000);
+
+/* toast */
+let tt; function toast(h){ const t = $("#toast"); t.innerHTML = h; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2400); }
+
+/* hero board — по очереди показывает зоны */
+let hb = 0; const hbOrder = ["solo","duo","ultra","prime","cyber","luxe","std"];
+function hbShow(){
+  const z = ZONES[hbOrder[hb++ % hbOrder.length]];
+  $("#hbRow").innerHTML = `<div class="anim"><div class="z"><b>${z.name}</b><span>${z.wd[1]} ₽/ч</span></div><p>${z.pcs} ${z.pcs === 1 ? "место" : z.pcs < 5 ? "места" : "мест"} · ${z.gpu} · ${z.mon} ${z.hz} Гц</p></div>`;
+}
+hbShow(); if(!reduce) setInterval(hbShow, 3200);
+
+/* ===== схема зала + таблица ===== */
+const seats = $("#seats");
+const seat = k => Array.from({length:ZONES[k].pcs}, () => `<i class="seat" data-z="${k}"></i>`).join(""), sp = '<i class="sp"></i>';
+seats.innerHTML = seat("std") + seat("cyber") + seat("prime") + seat("ultra") + sp + seat("luxe") + seat("duo") + sp + seat("solo");
+$("#mapLegend").innerHTML = ZK.map(k => `<button data-z="${k}">${ZONES[k].name} · ${ZONES[k].pcs}</button>`).join("");
+let SEL = "ultra", HOV = null, SORT = "hz";
+function paint(){
+  const z = HOV || SEL;
+  seats.querySelectorAll(".seat").forEach(s => { s.classList.toggle("z-on", s.dataset.z === z); s.classList.toggle("hot", s.dataset.z === z && !HOV); });
+  document.querySelectorAll("#mapLegend button").forEach(b => b.classList.toggle("on", b.dataset.z === z));
+  document.querySelectorAll("#lbBody tr").forEach(r => r.classList.toggle("on", r.dataset.z === z));
+  const Z = ZONES[z]; $("#mapRead").textContent = `${Z.name}: ${Z.pcs} шт · ${Z.gpu} · ${Z.hz} Гц`;
+}
+function table(){
+  const by = {hz:(a,b) => ZONES[b].hz - ZONES[a].hz || ZONES[b].g - ZONES[a].g, gpu:(a,b) => ZONES[b].g - ZONES[a].g || ZONES[b].hz - ZONES[a].hz, price:(a,b) => ZONES[a].wd[1] - ZONES[b].wd[1], pcs:(a,b) => ZONES[b].pcs - ZONES[a].pcs};
+  const ks = [...ZK].sort(by[SORT]);
+  $("#lbBody").innerHTML = ks.map((k, i) => { const z = ZONES[k];
+    return `<tr data-z="${k}" class="${i === 0 ? "top" : ""}"><td>${String(i + 1).padStart(2, "0")}</td><td><b>${z.name}</b></td><td>${z.pcs}</td><td>${z.gpu}</td><td><span class="hz"><span class="bar" style="width:${Math.round(z.hz / 500 * 54)}px"></span>${z.hz} Гц</span></td><td class="num">${z.wd[1]}</td></tr>`; }).join("");
+  paint();
+}
+function detail(k){
+  const z = ZONES[k], img = $("#zdImg"); img.style.opacity = 0;
+  const n = new Image(); n.onload = () => { img.src = n.src; img.alt = "Зона " + z.name; img.style.opacity = 1; }; n.src = z.img;
+  $("#zdLbl").textContent = `${z.pcs} ${z.pcs === 1 ? "место" : z.pcs < 5 ? "места" : "мест"} · от ${z.wd[1]} ₽/ч в будни`;
+  $("#zdT").textContent = z.name;
+  $("#zdSpec").innerHTML = [["Видеокарта", z.gpu], ["Процессор", z.cpu], ["Память", z.ram], ["Монитор", `${z.mon}, ${z.hz} Гц`], ["Клавиатура", z.kb], ["Мышь", "Logitech"], ["Гарнитура", z.hs], ["Кресло", "VMM Gaming"]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+}
+function select(k){ SEL = k; paint(); detail(k); }
+const hov = e => { const t = e.target.closest("[data-z]"); HOV = t ? t.dataset.z : null; paint(); };
+[seats, $("#mapLegend"), $("#lbBody")].forEach(el => {
+  el.addEventListener("pointerover", e => { if(matchMedia("(hover:hover)").matches) hov(e); });
+  el.addEventListener("pointerleave", () => { HOV = null; paint(); });
+  el.addEventListener("click", e => { const t = e.target.closest("[data-z]"); if(t){ HOV = null; select(t.dataset.z); } });
+});
+$("#sort").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; SORT = b.dataset.k; document.querySelectorAll("#sort button").forEach(x => x.classList.toggle("on", x === b)); table(); });
+table(); select("ultra");
+$("#zdGo").addEventListener("click", () => { C.zone = SEL; renderCalc(); $("#prices").scrollIntoView(); });
+
+/* ===== TAB-табло ===== */
+$("#tbBody").innerHTML = [...ZK].sort((a, b) => ZONES[b].hz - ZONES[a].hz).map(k => { const z = ZONES[k];
+  return `<tr data-z="${k}"><td><b>${z.name}</b></td><td class="n">${z.pcs}</td><td>${z.gpu}</td><td>${z.cpu.replace("Intel Core ", "")}</td><td>${z.mon} · ${z.hz} Гц</td><td class="n">${z.wd[1]}</td><td class="n">${z.we ? z.we[1] : "—"}</td></tr>`; }).join("");
+const ov = $("#tabov");
+const tabOn = on => { ov.classList.toggle("on", on); ov.setAttribute("aria-hidden", !on); document.querySelectorAll("#tbBody tr").forEach(r => r.classList.toggle("me", r.dataset.z === SEL)); $("#tabBtn").classList.toggle("down", on); };
+addEventListener("keydown", e => {
+  if(e.key === "Escape") return tabOn(false);
+  if(e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey) return;
+  if(e.repeat){ e.preventDefault(); tabOn(true); }      /* зажатый TAB — табло; одиночное нажатие работает как обычно */
+});
+addEventListener("keyup", e => { if(e.key === "Tab") tabOn(false); });
+addEventListener("blur", () => tabOn(false));
+const bk = $("#bigKey");
+bk.addEventListener("pointerdown", e => { e.preventDefault(); bk.classList.add("down"); tabOn(true); });
+["pointerup", "pointerleave", "pointercancel"].forEach(t => bk.addEventListener(t, () => { if(bk.classList.contains("down")){ bk.classList.remove("down"); tabOn(false); } }));
+bk.addEventListener("keydown", e => { if(e.key === " " || e.key === "Enter"){ e.preventDefault(); tabOn(!ov.classList.contains("on")); } });
+["#tabBtn", "#tabBtn2"].forEach(s => $(s).addEventListener("click", () => tabOn(!ov.classList.contains("on"))));
+ov.addEventListener("click", e => { if(e.target === ov) tabOn(false); });
+
+/* ===== чек ===== */
+const C = {zone:"ultra", day:"wd", pkg:"3", hrs:2, ppl:2, dep:0};
+$("#cZone").innerHTML = ZK.map(k => `<button class="chip" data-v="${k}">${ZONES[k].name}</button>`).join("") + `<button class="chip" data-v="ps5">PS5</button><button class="chip" data-v="lounge">Лаунж</button>`;
+let rcN = 41;
+function renderCalc(){
+  const pc = !!ZONES[C.zone], ps = C.zone === "ps5", lg = C.zone === "lounge";
+  $("#gDay").hidden = !pc; $("#gPkg").hidden = !pc; $("#gHrs").hidden = pc; $("#gPpl").hidden = !ps; $("#gDep").hidden = !lg;
+  if(lg && ![1,3,5].includes(C.hrs)) C.hrs = 3;
+  const hrsOpts = lg ? [1,3,5] : [1,2,3,4,5];
+  $("#cHrs").innerHTML = hrsOpts.map(h => `<button class="chip${h === C.hrs ? " on" : ""}" data-v="${h}">${h} ч</button>`).join("");
+  $("#cPpl").innerHTML = [2,3,4,5,6].map(p => `<button class="chip${p === C.ppl ? " on" : ""}" data-v="${p}">${p === 2 ? "1–2" : p}</button>`).join("");
+  const lines = []; let sum, base = 0, per;
+  if(pc){
+    const z = ZONES[C.zone], t = z[C.day], h = HRS[C.pkg];
+    $("#cPkg").innerHTML = PKG.map(([v, n]) => { const s = Math.round((1 - t[v] / (t[1] * HRS[v])) * 100); return `<button class="chip${v === C.pkg ? " on" : ""}" data-v="${v}">${n}${s > 0 ? `<small>−${s}%</small>` : ""}</button>`; }).join("");
+    sum = t[C.pkg]; base = t[1] * h; per = Math.round(sum / h);
+    lines.push(["Зона", `${z.name} · ${z.hz} Гц`], ["День", C.day === "wd" ? "будни" : "выходные"], ["Пакет", PKG.find(p => p[0] === C.pkg)[1]], ["Обычный час", `${t[1]} ₽`]);
+  } else if(ps){
+    const rate = 500 + 300 * (C.ppl - 2); sum = rate * C.hrs; per = rate;
+    lines.push(["Зона", "PS5"], ["Гостей", C.ppl === 2 ? "1–2" : C.ppl], ["Время", `${C.hrs} ч`], ["Час", `${rate} ₽`]);
+  } else {
+    const rate = C.dep ? LOUNGE[C.dep] : LOUNGE[0][C.hrs]; sum = rate * C.hrs; per = rate; base = C.dep ? 0 : 2500 * C.hrs;
+    lines.push(["Зона", "Лаунж"], ["Депозит", ["нет", "3000 ₽ с человека", "30 000 ₽"][C.dep]], ["Время", `${C.hrs} ч`], ["Час", `${rate} ₽`]);
+  }
+  const save = base - sum;
+  if(save > 0) lines.push(["Скидка за пакет", `−${fmt(save)} ₽`, "d"]);
+  document.querySelectorAll("#cZone .chip").forEach(b => b.classList.toggle("on", b.dataset.v === C.zone));
+  document.querySelectorAll("#cDay .chip").forEach(b => b.classList.toggle("on", b.dataset.v === C.day));
+  document.querySelectorAll("#cDep .chip").forEach(b => b.classList.toggle("on", +b.dataset.v === C.dep));
+  $("#rcLines").innerHTML = lines.map(([a, b, c]) => `<li class="${c || ""}"><span>${a}</span><b>${b}</b></li>`).join("");
+  tween($("#rcSum"), sum);
+  $("#rcSave").innerHTML = `${fmt(per)} ₽ за час` + (save > 0 ? ` · экономия <b>${fmt(save)} ₽</b>` : "");
+  $("#rcNo").textContent = "ЧЕК №" + String(++rcN).padStart(4, "0");
+  const r = $("#rcpt"); r.classList.remove("bump"); void r.offsetWidth; r.classList.add("bump");
+  C.text = `Здравствуйте! Хочу забронировать: ${lines.filter(l => !l[2]).map(l => l[0] + " — " + l[1]).join(", ")}. Итого ${fmt(sum)} ₽.`;
+}
+function tween(el, to){
+  const from = +(el.dataset.v || 0); el.dataset.v = to;
+  if(reduce){ el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  (function s(t){ const k = Math.min(1, (t - t0) / 420), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); el.textContent = fmt(v); if(k < 1) requestAnimationFrame(s); })(t0);
+}
+const on = (id, f) => $(id).addEventListener("click", e => { const b = e.target.closest(".chip"); if(b){ f(b.dataset.v); renderCalc(); } });
+on("#cZone", v => C.zone = v); on("#cDay", v => C.day = v); on("#cPkg", v => C.pkg = v);
+on("#cHrs", v => C.hrs = +v); on("#cPpl", v => C.ppl = +v); on("#cDep", v => C.dep = +v);
+$("#rcCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(C.text); } catch(e){} const ok = $("#rcOk"); ok.classList.add("on"); setTimeout(() => ok.classList.remove("on"), 1800); });
+$("#lGo").addEventListener("click", () => { C.zone = "lounge"; renderCalc(); });
+renderCalc();
+window.HV = {state:C, renderBook:renderCalc};
+
+/* ===== ачивки ===== */
+$("#ach").innerHTML = ACH.map((a, i) => `<button class="ac" data-i="${i}"><span class="st">Закрыто</span><span class="ic"><svg viewBox="0 0 24 24">${a.i}</svg></span><h3>${a.t}</h3><p>${a.p}</p><span class="pr"><i></i></span></button>`).join("");
+$("#ach").addEventListener("click", e => {
+  const c = e.target.closest(".ac"); if(!c) return;
+  const un = c.classList.toggle("un"); c.querySelector(".st").textContent = un ? "Получено" : "Закрыто";
+  if(un){ const n = document.querySelectorAll(".ac.un").length; toast(`Ачивка: <b>${ACH[c.dataset.i].t}</b> · ${n} из ${ACH.length}`); }
+});
+
+/* отзывы */
+$("#rvw").innerHTML = REVIEWS.map(([t, n]) => `<blockquote><span class="stars">★★★★★</span><p>«${t}»</p><footer><b>${n}</b><span>Яндекс Карты</span></footer></blockquote>`).join("");
+
+/* клавиши в подвале: клик или набор с клавиатуры */
+const keys = [...document.querySelectorAll(".kx")];
+const press = k => { k.classList.add("down"); setTimeout(() => k.classList.remove("down"), 140); };
+keys.forEach(k => k.addEventListener("click", () => press(k)));
+let typed = "";
+addEventListener("keydown", e => {
+  if(e.target.closest("input,textarea") || e.key.length !== 1) return;
+  const ch = e.key.toUpperCase(), idx = typed.length;
+  const target = keys.find((k, i) => k.textContent === ch && i >= idx) || keys.find(k => k.textContent === ch);
+  if(target) press(target);
+  typed = ("TOPTAB".startsWith(typed + ch) ? typed + ch : ("TOPTAB".startsWith(ch) ? ch : ""));
+  if(typed === "TOPTAB"){ typed = ""; toast("Ты набрал <b>TOPTAB</b>. Осталось прийти"); }
+});
+
+/* появление и карта */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.1});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+const mio = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.src = e.target.dataset.src; mio.unobserve(e.target); } }), {rootMargin:"600px"});
+document.querySelectorAll("iframe[data-src]").forEach(f => mio.observe(f));
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
+import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
+import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
+import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DPR = Math.min(devicePixelRatio || 1, 1.5);
+const CY = 0x4d84ff, CY2 = 0xa9c2ff, GOLD = 0xffa040;
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+const ease = k => 1 - Math.pow(1 - k, 4);
+const easeBack = k => { const c = 1.5; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const glOK = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch(e) { return false; } })();
+
+function renderer(canvas, exposure){
+  const r = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:"high-performance"});
+  r.setPixelRatio(DPR); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = exposure;
+  return r;
+}
+function composer(r, scene, cam, str, rad, thr){
+  const c = new EffectComposer(r); c.addPass(new RenderPass(scene, cam));
+  c.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), str, rad, thr); c.addPass(c.bloom); c.addPass(new OutputPass());
+  return c;
+}
+function envMap(r){ const pm = new THREE.PMREMGenerator(r); const t = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose(); return t; }
+
+/* знак TOPTAB: клавиша в перспективе с «галочкой» (координаты 100×70, y вниз) */
+const TT_CAP = [[3,24],[27,6],[97,30],[73,50]];
+const TT_SIDE = [[[73,50],[97,30],[97,39],[73,64]], [[3,24],[73,50],[73,64],[3,32]]];
+const TT_V = [[23,10.5],[56,30.5],[86,24.5],[87.5,29.5],[56,36.5],[21,15.5]];
+function logo(size, depth, body, dots){
+  const g = new THREE.Group(), k = size / 100, set = {depth, bevelEnabled:false};
+  const shp = pts => new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2((x - 50) * k, (35 - y) * k)));
+  g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shp(TT_CAP), set), body));
+  TT_SIDE.forEach(p => { const m = new THREE.Mesh(new THREE.ExtrudeGeometry(shp(p), set), body); m.scale.z = .7; g.add(m); });
+  const v = new THREE.Mesh(new THREE.ExtrudeGeometry(shp(TT_V), {depth:depth * 1.6, bevelEnabled:false}), dots); g.add(v);
+  return g;
+}
+function drawLogo(x, cx, cy, size, col){
+  const k = size / 100, poly = (pts, a) => { x.globalAlpha = a; x.beginPath(); pts.forEach(([p, q], i) => x[i ? "lineTo" : "moveTo"](cx + (p - 50) * k, cy + (q - 35) * k)); x.closePath(); x.fill(); };
+  x.fillStyle = col; poly(TT_CAP, 1); poly(TT_SIDE[0], .55); poly(TT_SIDE[1], .75);
+  x.globalAlpha = 1; x.save(); x.globalCompositeOperation = "destination-out"; poly(TT_V, 1); x.restore();
+}
+
+/* =========================== 3D-ТУР =========================== */
+const std = (c, r = .5, m = 0) => new THREE.MeshStandardMaterial({color:c, roughness:r, metalness:m});
+const emis = (i, c = CY) => new THREE.MeshStandardMaterial({color:CY2, emissive:c, emissiveIntensity:i});
+const MAT = {
+  wall:std(0x0b1226,.92), floor:std(0x070c1a,.28,.4), base:std(0x04070f,.4,.5), desk:std(0x0c1222,.35,.45),
+  metal:std(0x323a4a,.3,.85), black:std(0x08090a,.45,.3), plastic:std(0x151a26,.55,.1), pad:std(0x070909,.95),
+  fabric:std(0x131826,.85), sofa:std(0x13285a,.9), sofa2:std(0x1a3270,.88), rug:std(0x0c1838,1), white:std(0xe9eeee,.3,.05),
+  mobo:std(0x0e1a3a,.5,.4), gpu:std(0x1b1f28,.35,.7), panel:std(0x0e1b3c,.95), panel2:std(0x091330,.95), ac:std(0x384050,.4,.1),
+  pot:std(0x1e2230,.4,.4), plant:new THREE.MeshStandardMaterial({color:0x1f6a45, roughness:.7, flatShading:true}),
+  neon:emis(2.2), neonS:emis(.7), keys:new THREE.MeshStandardMaterial({color:0x0a1530, emissive:CY, emissiveIntensity:.6}),
+  glass:new THREE.MeshStandardMaterial({color:0xc8d6ff, roughness:.05, metalness:.2, transparent:true, opacity:.14, depthWrite:false}),
+  ps:new THREE.MeshStandardMaterial({color:0x9fc4ff, emissive:0x4d8dff, emissiveIntensity:1.6})
+};
+const DT = .77; // высота столешницы
+function B(w, h, d, m, x, y, z, p, sh = true){ const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); if(sh){ o.castShadow = o.receiveShadow = true; } if(p) p.add(o); return o; }
+function CYL(rt, rb, h, m, x, y, z, p, seg = 24){ const o = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; if(p) p.add(o); return o; }
+function G(p, x = 0, y = 0, z = 0, ry = 0){ const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; if(p) p.add(g); return g; }
+
+function canvasTex(w, h, draw){ const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+const TEX = {
+  game:() => canvasTex(512, 288, (x, w, h) => {
+    let g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#1f3c7a"); g.addColorStop(.52, "#d0ab82"); g.addColorStop(.53, "#7d5c40"); g.addColorStop(1, "#2e2118");
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#3a2e24"; [[0,70,60],[50,40,95],[95,60,55],[330,55,80],[380,70,110],[445,70,70]].forEach(([bx, bw, bh]) => x.fillRect(bx, h*.53 - bh, bw, bh));
+    x.fillStyle = "#a3805c"; x.beginPath(); x.moveTo(w*.28, h); x.lineTo(w*.46, h*.53); x.lineTo(w*.54, h*.53); x.lineTo(w*.72, h); x.fill();
+    x.strokeStyle = "#9db6ff"; x.lineWidth = 2; const c = [w/2, h/2]; [[-14,0,-5,0],[5,0,14,0],[0,-14,0,-5],[0,5,0,14]].forEach(([a,b,d,e]) => { x.beginPath(); x.moveTo(c[0]+a, c[1]+b); x.lineTo(c[0]+d, c[1]+e); x.stroke(); });
+    x.fillStyle = "rgba(0,0,0,.5)"; x.fillRect(12, h-36, 120, 24); x.fillRect(w-132, h-36, 120, 24);
+    x.fillStyle = "#fff"; x.font = "bold 15px monospace"; x.fillText("✚ 100   ◈ 100", 20, h-19); x.fillText("30 / 90", w-112, h-19);
+    x.fillStyle = "#9db6ff"; x.font = "bold 14px monospace"; x.fillText("395 FPS", w-82, 22);
+    x.fillStyle = "rgba(0,0,0,.45)"; x.fillRect(w/2-60, 8, 120, 26); x.fillStyle = "#fff"; x.font = "bold 15px monospace"; x.fillText("12  1:24  9", w/2-48, 26);
+  }),
+  wall:() => canvasTex(512, 288, (x, w, h) => {
+    const g = x.createRadialGradient(w*.5, h*.45, 10, w*.5, h*.5, w*.7); g.addColorStop(0, "#13307f"); g.addColorStop(1, "#030817");
+    x.fillStyle = g; x.fillRect(0, 0, w, h); x.shadowColor = "#3a6bff"; x.shadowBlur = 18;
+    drawLogo(x, w/2, h*.42, 150, "#eef3ff", "#3a6bff"); x.shadowBlur = 0;
+    x.fillStyle = "#9db6ff"; x.font = "800 20px Unbounded, sans-serif"; x.textAlign = "center"; x.fillText("F O R   F A M E", w/2, h*.88);
+  }),
+  obs:() => canvasTex(512, 288, (x, w, h) => {
+    x.fillStyle = "#0d1416"; x.fillRect(0, 0, w, h);
+    const g = x.createLinearGradient(0, 0, 0, 170); g.addColorStop(0, "#1f3c7a"); g.addColorStop(1, "#7d5c40"); x.fillStyle = g; x.fillRect(12, 12, 330, 186);
+    x.fillStyle = "#111b1d"; x.fillRect(262, 130, 70, 56); x.strokeStyle = "#3a6bff"; x.lineWidth = 2; x.strokeRect(262, 130, 70, 56);
+    x.fillStyle = "#e33b4a"; x.beginPath(); x.arc(26, 30, 6, 0, 7); x.fill(); x.fillStyle = "#fff"; x.font = "bold 14px monospace"; x.fillText("LIVE  02:14:37", 38, 35);
+    for(let i = 0; i < 11; i++){ x.fillStyle = i % 3 ? "#2a3a3c" : "#3a6bff"; x.fillRect(356, 16 + i * 24, 40 + (i * 37 % 100), 10); x.fillStyle = "#1f2b2d"; x.fillRect(356, 28 + i * 24, 30 + (i * 53 % 90), 6); }
+    x.fillStyle = "#162123"; x.fillRect(12, 210, 330, 66); [0,1,2,3].forEach(i => { x.fillStyle = i ? "#22393b" : "#3a6bff"; x.fillRect(22 + i * 80, 222, 66, 42); });
+  }),
+  pitch:() => canvasTex(512, 288, (x, w, h) => {
+    for(let i = 0; i < 10; i++){ x.fillStyle = i % 2 ? "#2f8a45" : "#358f4b"; x.fillRect(i * w / 10, 0, w / 10 + 1, h); }
+    x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 3; x.strokeRect(20, 30, w - 40, h - 50); x.beginPath(); x.moveTo(w/2, 30); x.lineTo(w/2, h - 20); x.stroke();
+    x.beginPath(); x.arc(w/2, h/2 + 5, 36, 0, 7); x.stroke(); x.strokeRect(20, h/2 - 50, 60, 110); x.strokeRect(w - 80, h/2 - 50, 60, 110);
+    [[150,120,"#3a6bff"],[200,180,"#3a6bff"],[300,140,"#f2f2f2"],[340,90,"#f2f2f2"],[260,210,"#3a6bff"]].forEach(([a, b, c]) => { x.fillStyle = c; x.beginPath(); x.arc(a, b, 6, 0, 7); x.fill(); });
+    x.fillStyle = "rgba(0,0,0,.6)"; x.fillRect(16, 4, 170, 22); x.fillStyle = "#fff"; x.font = "bold 14px monospace"; x.fillText("HVN 2 : 1 SPB  67'", 24, 20);
+  }),
+  onair:() => canvasTex(512, 160, (x, w, h) => {
+    x.shadowColor = "#ff2d3d"; x.shadowBlur = 22; x.strokeStyle = "#ff6b76"; x.lineWidth = 7; x.strokeRect(16, 16, w - 32, h - 32);
+    x.fillStyle = "#ff8a92"; x.font = "800 70px Unbounded, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("ON AIR", w/2, h/2 + 4);
+  }),
+  glow:() => canvasTex(256, 256, (x, w, h) => { const g = x.createRadialGradient(w/2, h/2, 0, w/2, h/2, w/2); g.addColorStop(0, "rgba(58,107,255,.9)"); g.addColorStop(.45, "rgba(58,107,255,.25)"); g.addColorStop(1, "rgba(58,107,255,0)"); x.fillStyle = g; x.fillRect(0, 0, w, h); })
+};
+const screenMat = (tex, i = .9) => { const m = new THREE.MeshStandardMaterial({map:tex, emissive:0xffffff, emissiveMap:tex, emissiveIntensity:i, roughness:.25}); m.userData.own = true; return m; };
+
+function monitor(p, w, h, mat, x, z, ry = 0, stand = .3){
+  const g = G(p, x, DT + stand + h / 2, z, ry);
+  B(w + .024, h + .024, .03, MAT.black, 0, 0, -.017, g);
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); s.position.z = .0008; g.add(s);
+  const bot = -(h / 2 + stand), top = -h / 2 + .06;
+  B(.05, top - bot, .03, MAT.metal, 0, (top + bot) / 2, -.055, g);
+  B(.26, .012, .18, MAT.metal, 0, bot + .006, -.03, g);
+  return g;
+}
+function pcTower(p, x, y, z, ry = 0){
+  const g = G(p, x, y, z, ry), W = .22, H = .47, D = .44;
+  B(W, .014, D, MAT.black, 0, .007, 0, g); B(W, .014, D, MAT.black, 0, H - .007, 0, g);
+  B(.012, H, D, MAT.black, -W/2 + .006, H/2, 0, g); B(W, H, .012, MAT.black, 0, H/2, -D/2 + .006, g);
+  B(.006, H - .06, D - .06, MAT.mobo, -W/2 + .016, H/2, 0, g, false);
+  B(.15, .055, .3, MAT.gpu, -.02, .17, -.02, g); B(.004, .014, .26, MAT.neon, .057, .17, -.02, g, false);
+  for(let i = 0; i < 2; i++) B(.008, .05, .13, MAT.neonS, -.075 + i * .016, .36, -.06, g, false);
+  const cc = new THREE.Mesh(new THREE.TorusGeometry(.045, .007, 8, 32), MAT.neon); cc.rotation.y = Math.PI / 2; cc.position.set(-.07, .33, .07); g.add(cc);
+  for(let i = 0; i < 3; i++){
+    const f = new THREE.Mesh(new THREE.TorusGeometry(.058, .007, 8, 36), MAT.neon); f.position.set(0, .09 + i * .145, D/2 - .03); g.add(f);
+    CYL(.018, .018, .01, MAT.black, 0, .09 + i * .145, D/2 - .03, g, 12).rotation.x = Math.PI / 2;
+  }
+  const gl = new THREE.Mesh(new THREE.BoxGeometry(W * 1.004, H * 1.002, D * 1.004), MAT.glass); gl.position.y = H / 2; gl.renderOrder = 2; g.add(gl);
+  return g;
+}
+function keyboard(p, x, z){ const g = G(p, x, DT, z); B(.36, .024, .125, MAT.plastic, 0, .012, 0, g); B(.34, .004, .105, MAT.keys, 0, .026, 0, g, false); return g; }
+function mouse(p, x, z){ const g = G(p, x, DT, z); const geo = new THREE.CapsuleGeometry(.032, .055, 4, 14); geo.rotateX(Math.PI / 2); geo.scale(1, .55, 1); const m = new THREE.Mesh(geo, MAT.plastic); m.position.y = .018; m.castShadow = true; g.add(m); return g; }
+function headset(p, x, z){
+  const g = G(p, x, DT, z);
+  CYL(.06, .07, .012, MAT.metal, 0, .006, 0, g); CYL(.008, .008, .28, MAT.metal, 0, .14, 0, g, 10);
+  const hb = new THREE.Mesh(new THREE.TorusGeometry(.085, .013, 8, 28, Math.PI), MAT.plastic); hb.position.y = .2; hb.castShadow = true; g.add(hb);
+  [-1, 1].forEach(s => { CYL(.05, .05, .04, MAT.plastic, s * .088, .2, 0, g).rotation.z = Math.PI / 2; B(.004, .06, .06, MAT.neonS, s * .11, .2, 0, g, false); });
+  return g;
+}
+function chair(p, x, z, ry = 0){
+  const g = G(p, x, 0, z, ry);
+  for(let i = 0; i < 5; i++){ const a = G(g, 0, 0, 0, i * Math.PI * 2 / 5); B(.3, .03, .05, MAT.black, .15, .08, 0, a); CYL(.025, .025, .03, MAT.black, .29, .03, 0, a, 10).rotation.x = Math.PI / 2; }
+  CYL(.05, .05, .04, MAT.black, 0, .09, 0, g); CYL(.028, .028, .3, MAT.metal, 0, .24, 0, g, 12);
+  B(.54, .1, .52, MAT.fabric, 0, .45, 0, g);
+  const bk = G(g, 0, .5, .24); bk.rotation.x = .13;
+  B(.54, .86, .11, MAT.fabric, 0, .44, 0, bk); B(.32, .14, .12, MAT.fabric, 0, .93, 0, bk);
+  [-1, 1].forEach(s => { B(.016, .66, .016, MAT.neonS, s * .2, .42, .058, bk, false); B(.06, .03, .3, MAT.black, s * .3, .66, -.03, g); B(.035, .17, .035, MAT.black, s * .3, .56, .05, g); });
+  return g;
+}
+function plant(p, x, z){
+  const g = G(p, x, 0, z); CYL(.15, .11, .34, MAT.pot, 0, .17, 0, g);
+  [[0,.55,0,.2],[.1,.75,.05,.15],[-.09,.7,-.04,.14],[.02,.9,-.02,.11],[-.05,.48,.08,.13]].forEach(([a, b, c, r]) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), MAT.plant); m.position.set(a, b, c); m.rotation.set(a * 9, b * 7, c * 5); m.castShadow = true; g.add(m); });
+  return g;
+}
+function station(p, x, z, o = {}){
+  const g = G(p, x, 0, z, o.ry || 0), w = o.w || 1.3, P = {};
+  B(w, .04, .7, MAT.desk, 0, DT - .02, 0, g);
+  B(.04, DT - .04, .62, MAT.metal, -w/2 + .04, (DT - .04) / 2, -.02, g); B(.04, DT - .04, .62, MAT.metal, w/2 - .04, (DT - .04) / 2, -.02, g);
+  B(w - .1, .14, .02, MAT.metal, 0, DT - .13, -.3, g); B(w - .04, .008, .008, MAT.neon, 0, DT - .045, .352, g, false);
+  B(Math.min(.9, w - .2), .004, .38, MAT.pad, 0, DT + .002, .12, g);
+  P.mon = monitor(g, .6, .34, o.mat || screenMat(TEX.game()), o.monX ?? -.05, -.2, 0, .3);
+  if(o.mat2) P.mon2 = monitor(g, .5, .29, o.mat2, .5, -.1, -.5, .27);
+  P.pc = o.noPc ? null : o.pcFloor ? pcTower(g, w/2 + .22, 0, -.08) : pcTower(g, w/2 - .17, DT, -.1);
+  P.kb = keyboard(g, -.1, .14); P.mouse = mouse(g, .24, .15);
+  if(!o.noHs) P.hs = headset(g, -w/2 + .17, -.12);
+  P.chair = chair(g, 0, .8);
+  return {g, P};
+}
+function shell(p, w, d, h = 2.6){
+  const g = G(p), o = {g};
+  B(w + .26, .16, d + .26, MAT.base, 0, -.18, 0, g);
+  B(w, .1, d, MAT.floor, 0, -.05, 0, g);
+  B(w + .26, .012, .012, MAT.neonS, 0, -.1, d/2 + .13, g, false); B(.012, .012, d + .26, MAT.neonS, w/2 + .13, -.1, 0, g, false);
+  const bw = new THREE.Mesh(new THREE.PlaneGeometry(w, h), MAT.wall); bw.position.set(0, h/2, -d/2); bw.receiveShadow = true; g.add(bw);
+  const lw = new THREE.Mesh(new THREE.PlaneGeometry(d, h), MAT.wall); lw.rotation.y = Math.PI / 2; lw.position.set(-w/2, h/2, 0); lw.receiveShadow = true; g.add(lw);
+  B(w + .1, .06, .1, MAT.base, .05, h + .03, -d/2 - .05, g); B(.1, .06, d + .1, MAT.base, -w/2 - .05, h + .03, -.05, g);
+  o.led = B(w, .022, .022, MAT.neon, 0, h - .04, -d/2 + .02, g, false); B(.022, .022, d, MAT.neon, -w/2 + .02, h - .04, 0, g, false);
+  B(w, .012, .012, MAT.neonS, 0, .012, -d/2 + .01, g, false); B(.012, .012, d, MAT.neonS, -w/2 + .01, .012, 0, g, false);
+  const n = Math.floor((d - .6) / .6);
+  for(let r = 0; r < 2; r++) for(let i = 0; i < n; i++) B(.035, .52, .52, (r + i) % 2 ? MAT.panel : MAT.panel2, -w/2 + .02, 1.05 + r * .58, -d/2 + .55 + i * .6, g);
+  const lg = logo(.7, .03, MAT.white, MAT.neon); lg.position.set(0, 2.12, -d/2 + .03); g.add(lg); o.lg = lg;
+  o.ac = G(g, w/2 - .62, h - .42, -d/2 + .11); B(.82, .25, .2, MAT.ac, 0, 0, 0, o.ac); B(.7, .008, .006, MAT.neonS, 0, -.09, .101, o.ac, false);
+  return o;
+}
+
+
+Object.assign(MAT, {
+  wall:std(0x1b1c21,.9), panel:std(0x23242a,.95), panel2:std(0x1e1f25,.95), floor:std(0x0c0d10,.3,.35),
+  sofa:std(0x8d8b86,.92), sofa2:std(0x9a9893,.9), rug:std(0x11161a,1), fabric:std(0x16171c,.85),
+  glassC:new THREE.MeshStandardMaterial({color:0x9fd0ff, roughness:.05, metalness:.1, transparent:true, opacity:.35}),
+  gold:std(0xc98a2e,.3,.9), clay:std(0x5a3420,.7), frame:std(0x3d5f5c,.5,.6),
+  coal:new THREE.MeshStandardMaterial({color:0xff7a2a, emissive:0xff5a10, emissiveIntensity:3}),
+  xbox:new THREE.MeshStandardMaterial({color:0x9fffa0, emissive:0x3cff6a, emissiveIntensity:1.2})
+});
+TEX.game = () => canvasTex(512, 288, (x, w, h) => {
+  const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#0b3d8f"); g.addColorStop(.55, "#1b8fe0"); g.addColorStop(1, "#5fe3ff");
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.globalAlpha = .18; x.fillStyle = "#fff"; for(let i = 0; i < 9; i++){ x.beginPath(); x.arc(w * .8, h * .5, 30 + i * 26, 0, 7); x.lineWidth = 2; x.strokeStyle = "#fff"; x.stroke(); }
+  x.globalAlpha = 1; drawLogo(x, w / 2 - 70, h / 2, 110, "#ffffff");
+  x.fillStyle = "#fff"; x.font = "bold 40px Arial"; x.fillText("TOP TAB", w / 2 - 6, h / 2 + 4);
+  x.font = "16px Arial"; x.fillText("C Y B E R   C L U B", w / 2 - 4, h / 2 + 30);
+});
+TEX.menu = () => canvasTex(256, 160, (x, w, h) => {
+  x.fillStyle = "#0c1220"; x.fillRect(0, 0, w, h);
+  for(let r = 0; r < 3; r++) for(let c = 0; c < 4; c++){ x.fillStyle = (r + c) % 3 ? "#1c2a48" : "#4d84ff"; x.fillRect(14 + c * 60, 30 + r * 42, 50, 34); }
+  x.fillStyle = "#fff"; x.font = "bold 13px Arial"; x.fillText("TOPTAB · меню", 14, 20);
+});
+function tint(m){ const c = new THREE.Color(m === "lounge" ? GOLD : CY); [MAT.neon, MAT.neonS, MAT.keys].forEach(n => n.emissive.copy(c)); }
+tint("cyber");
+addEventListener("tron:mode", e => tint(e.detail));
+
+/* Комнаты TOPTAB. H(объект, заголовок, строки, примечание) — точки с деталями */
+TEX.sign = () => canvasTex(512, 256, (x, w, h) => {
+  x.clearRect(0, 0, w, h); x.strokeStyle = "#6fa0ff"; x.fillStyle = "#cfe0ff"; x.shadowColor = "#3a6bff"; x.shadowBlur = 18;
+  x.font = "bold 50px Arial"; x.textAlign = "left";
+  ["GAMER", "PARKING", "ONLY"].forEach((t, i) => x.fillText(t, 150, 70 + i * 58));
+  x.lineWidth = 8; x.beginPath(); x.moveTo(130, 210); x.lineTo(30, 210); x.moveTo(62, 178); x.lineTo(30, 210); x.lineTo(62, 242); x.stroke();
+});
+function neonSign(p, x, y, z, w){
+  const m = new THREE.MeshBasicMaterial({map:TEX.sign(), transparent:true, depthWrite:false, color:new THREE.Color(1.6, 1.6, 1.6), toneMapped:false});
+  m.userData.own = true; const s = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 2), m); s.position.set(x, y, z); p.add(s); return s;
+}
+function hookah(p, x, y, z){
+  const g = G(p, x, y, z);
+  const vase = new THREE.Mesh(new THREE.SphereGeometry(.11, 24, 16), MAT.glassC); vase.position.y = .11; vase.scale.y = 1.05; g.add(vase);
+  CYL(.018, .022, .42, MAT.gold, 0, .42, 0, g, 16);
+  CYL(.07, .05, .025, MAT.gold, 0, .52, 0, g, 24);
+  CYL(.045, .03, .07, MAT.clay, 0, .66, 0, g, 20);
+  CYL(.04, .04, .018, MAT.coal, 0, .705, 0, g, 18);
+  const hose = new THREE.Mesh(new THREE.TorusGeometry(.18, .012, 8, 40, Math.PI * 1.2), MAT.black); hose.position.set(.17, .36, 0); hose.rotation.set(0, 0, -.4); g.add(hose);
+  return g;
+}
+function sofa(p, x, z, w = 2.1, ry = 0, m = MAT.sofa){
+  const s = G(p, x, 0, z, ry);
+  B(w, .42, .9, m, 0, .21, 0, s); B(w, .52, .2, m, 0, .62, .36, s);
+  [-1, 1].forEach(k => B(.2, .6, .9, m, k * w / 2, .3, 0, s));
+  for(let i = 0; i < Math.round(w / .7); i++) B(w / Math.round(w / .7) - .04, .12, .66, MAT.sofa2, -w / 2 + (i + .5) * w / Math.round(w / .7), .48, -.06, s);
+  return s;
+}
+function chairL(p, x, z, ry){ const c = G(p, x, 0, z, ry); B(.42, .05, .42, MAT.sofa, 0, .46, 0, c); B(.42, .42, .05, MAT.sofa, 0, .7, .19, c); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a, b]) => B(.025, .45, .025, MAT.metal, a * .18, .22, b * .18, c)); return c; }
+const ROOMS3D = {
+  hall:{name:"Общий зал", title:"Общий зал и Prime", where:"Кораблестроителей, 30 · зал", book:{zone:"prime"}, cam:[5.2,3.6,6], tgt:[0,1,-.4],
+    build(g, H){
+      const w = 6.4, d = 3.8, sh = shell(g, w, d), tex = TEX.game(), st = [];
+      for(let i = 0; i < 4; i++) st.push(station(g, -2.25 + i * 1.5, -d/2 + .55, {w:1.35, mat:screenMat(tex)}));
+      const sign = neonSign(g, -2.1, 1.95, -d/2 + .03, 1.25);
+      const tab = G(g, 2.6, 1.05, -d/2 + .9); B(.02, .02, .3, MAT.metal, 0, 0, -.12, tab); B(.22, .15, .015, MAT.black, 0, .02, .04, tab); const ts = new THREE.Mesh(new THREE.PlaneGeometry(.2, .13), screenMat(TEX.menu())); ts.position.set(0, .02, .049); tab.add(ts);
+      H(st[1].P.pc || st[1].P.mon, "Игровой ПК", ["RTX 4070 Super в Prime", "RTX 4060 Ti в Кибер-зоне"], "32 ГБ DDR5, интернет больше 1 Гбит");
+      H(st[2].P.mon, "Монитор", ["BenQ 240 Гц в Prime", "Alienware 360 Гц в Кибер-зоне"]);
+      H(st[0].P.kb, "Периферия", ["Клавиатуры Dark Project", "Мыши Logitech"]);
+      H(st[3].P.chair, "Кресло", ["VMM Gaming у каждого места"]);
+      H(sign, "Неон", ["GAMER PARKING ONLY", "Тот самый знак из клуба"]);
+      H(tab, "Вызов персонала", ["Кнопка у места", "Заказ еды и кальяна"]);
+    }},
+  duo:{name:"Luxe Duo", title:"Комната Luxe Duo", where:"Кораблестроителей, 30 · Luxe", book:{zone:"duo"}, cam:[3.4,2.6,4], tgt:[0,.9,-.5],
+    build(g, H){
+      const d = 3.2, sh = shell(g, 3.4, d), tex = TEX.game(), st = [];
+      for(let i = 0; i < 2; i++) st.push(station(g, -.75 + i * 1.5, -d/2 + .55, {w:1.35, mat:screenMat(tex)}));
+      plant(g, 1.35, .9);
+      H(st[0].P.mon, "Монитор 400 Гц", ["Acer 24″", "В Luxe Solo — ASUS на 500 Гц"]);
+      H(st[1].P.pc || st[1].P.mon, "Игровой ПК", ["RTX 5070", "Core i5-14600KF, 32 ГБ DDR5"]);
+      H(st[1].P.kb, "Периферия", ["Dark Project и Logitech"]);
+      H(st[0].P.chair, "Комната на двоих", ["Отдельно от общего зала", "от 315 ₽/ч за место"]);
+    }},
+  lounge:{name:"Лаунж", title:"Лаунж с проектором", where:"Кораблестроителей, 30 · лаунж", book:{zone:"lounge"}, cam:[4.4,3.1,5], tgt:[0,.8,-.3],
+    build(g, H){
+      const d = 4.2, sh = shell(g, 5, d);
+      const scr = G(g, 0, 1.55, -d/2 + .04); B(2.7, 1.55, .03, MAT.white, 0, 0, 0, scr); const sm = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.46), screenMat(TEX.game(), .9)); sm.position.z = .017; scr.add(sm);
+      const stand = G(g, 0, 0, -d/2 + .3); B(1.6, .36, .38, MAT.desk, 0, .18, 0, stand);
+      const ps = G(g, .5, .36, -d/2 + .3); B(.07, .39, .27, MAT.black, 0, .195, 0, ps); [-1, 1].forEach(s => B(.014, .41, .31, MAT.white, s * .042, .205, 0, ps)); B(.004, .3, .004, MAT.ps, 0, .21, .157, ps, false);
+      const table = G(g, 0, 0, -.25); B(2.3, .05, 1, MAT.desk, 0, .74, 0, table); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a, b]) => B(.04, .72, .04, MAT.metal, a * 1.05, .36, b * .42, table));
+      [-.8, 0, .8].forEach(x => chairL(g, x, -.95, Math.PI));
+      [-1.6, 1.6].forEach((x, i) => chairL(g, x, -.25, i ? Math.PI / 2 : -Math.PI / 2));
+      const sf = sofa(g, 0, 1.1, 3.2);
+      const hk = hookah(g, .55, .765, -.2);
+      const food = G(g, -.5, .765, -.15); CYL(.15, .12, .02, MAT.white, 0, .01, 0, food, 24); const bun = new THREE.Mesh(new THREE.SphereGeometry(.07, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), MAT.clay); bun.position.y = .05; food.add(bun); CYL(.075, .075, .03, MAT.clay, 0, .04, 0, food, 18);
+      B(3.6, .01, 2.6, MAT.rug, 0, .005, .2, g);
+      H(sm, "Проектор", ["Матчи, фильмы и PS5", "на большом экране"]);
+      H(ps, "PlayStation 5", ["В лаунже и в зоне PS5", "500 ₽/ч на двоих"]);
+      H(table, "Большой стол", ["Дни рождения и компании", "Мафия по воскресеньям"]);
+      H(hk, "Кальян", ["Кальяны и паровые коктейли"]);
+      H(food, "Кухня", ["Бургеры, роллы, паста", "Крылья и пицца"]);
+      H(sf, "Диваны", ["Лаунж от 1000 ₽/ч", "с депозитом"]);
+    }}
+};
+
+function initTour(){
+  const stage = document.getElementById("stage"), cv = document.getElementById("tourCv"), pinsEl = document.getElementById("pins"),
+        card = document.getElementById("vcard"), legend = document.getElementById("legend"), vload = document.getElementById("vload");
+  const r = renderer(cv, .95); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x07080c); scene.fog = new THREE.Fog(0x07080c, 14, 34);
+  scene.environment = envMap(r); scene.environmentIntensity = .18;
+  const cam = new THREE.PerspectiveCamera(36, 1, .05, 80);
+  const ctr = new OrbitControls(cam, cv);
+  Object.assign(ctr, {enableDamping:true, dampingFactor:.07, enablePan:false, enableZoom:false, rotateSpeed:.7, minPolarAngle:.35, maxPolarAngle:1.4, minAzimuthAngle:-.55, maxAzimuthAngle:1.8});
+  scene.add(new THREE.HemisphereLight(0xe0e8ff, 0x020606, .16));
+  const sp = new THREE.SpotLight(0xf6f9ff, 55, 18, .62, .75, 1.5); sp.position.set(2.2, 5.5, 3); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -.0004; sp.shadow.radius = 4; scene.add(sp, sp.target);
+  const c1 = new THREE.PointLight(CY, 7, 7, 1.8), c2 = new THREE.PointLight(CY, 3, 4, 1.8); scene.add(c1, c2);
+  const lc = m => { const c = new THREE.Color(m === "lounge" ? GOLD : CY); c1.color.copy(c); c2.color.copy(c); }; lc("cyber"); addEventListener("tron:mode", e => lc(e.detail));
+  const comp = composer(r, scene, cam, .55, .35, .86);
+  const helper = new THREE.Box3Helper(new THREE.Box3(), CY2); helper.material.transparent = true; helper.material.depthTest = false; helper.renderOrder = 20; helper.visible = false; scene.add(helper);
+
+  let room = null, key = null, hots = [], act = -1, lock = -1, tw = null, last = 0, home = .7, builtAt = 0, legendW = 0, W = 1, H = 1;
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), v = new THREE.Vector3(); let hoverDirty = false, dragging = false, down = null;
+
+  function size(){
+    W = stage.clientWidth; H = stage.clientHeight;
+    legendW = innerWidth > 900 ? legend.offsetWidth + 24 : 0;
+    r.setSize(W, H, false); comp.setSize(W, H);
+    cam.aspect = (W + legendW) / H;
+    if(legendW) cam.setViewOffset(W + legendW, H, legendW, 0, W, H); else cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(stage);
+
+  function dispose(o){ o.traverse(n => { if(n.geometry) n.geometry.dispose(); const ms = Array.isArray(n.material) ? n.material : n.material ? [n.material] : []; ms.forEach(m => { if(m.userData.own){ m.map && m.map.dispose(); m.dispose(); } }); }); }
+  function build(k){
+    if(key === k) return; key = k; const R = ROOMS3D[k];
+    if(room){ scene.remove(room); dispose(room); }
+    room = new THREE.Group(); hots = []; setAct(-1); lock = -1;
+    R.build(room, (obj, title, lines, note) => hots.push({obj, title, lines, note}));
+    room.updateMatrixWorld(true);
+    const bb = new THREE.Box3();
+    hots.forEach(h => { bb.setFromObject(h.obj); h.box = bb.clone(); h.anchor = new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.max.y + .07, (bb.min.z + bb.max.z) / 2); });
+    room.children.forEach((c, i) => { c.userData.delay = i === 0 ? 0 : .28 + i * .09; c.userData.s = c.scale.clone(); c.scale.setScalar(.0001); });
+    scene.add(room); builtAt = performance.now() / 1000;
+    const bw = new THREE.Box3().setFromObject(room);
+    c1.position.set(bw.min.x + .5, 2.2, bw.min.z + .5); c2.position.set(0, .9, bw.min.z + 1.2);
+    sp.target.position.set(R.tgt[0], 0, R.tgt[2]);
+    pinsEl.classList.remove("on"); pinsEl.innerHTML = hots.map((h, i) => `<button class="pin" data-i="${i}" aria-label="${h.title}">${String(i + 1).padStart(2, "0")}</button>`).join("");
+    legend.innerHTML = `<div class="lh"><span class="mono">${R.where}</span><b>${R.title}</b></div>
+      <ol>${hots.map((h, i) => `<li><button data-i="${i}"><i>${String(i + 1).padStart(2, "0")}</i><span>${h.title}<small>${h.lines[0]}</small></span></button></li>`).join("")}</ol>
+      <a class="btn btn-a" href="#prices" id="vbook">Посчитать цену<svg><use href="#arr"/></svg></a>`;
+    document.getElementById("vname").textContent = R.name; document.getElementById("vwhere").textContent = R.where;
+    document.querySelectorAll("#vtabs button").forEach(b => b.classList.toggle("on", b.dataset.r === k));
+    const tt = new THREE.Vector3(...R.tgt), to = camFor(R);
+    if(!tw && cam.position.lengthSq() < .01){ cam.position.copy(to).multiplyScalar(1.5); ctr.target.copy(tt); }
+    tw = {fp:cam.position.clone(), ft:ctr.target.clone(), tp:to, tt, t0:performance.now() / 1000, dur:RM ? .01 : 1.6};
+    home = Math.atan2(to.x - tt.x, to.z - tt.z);
+    if(innerWidth <= 900) size();
+  }
+
+  function camFor(R){ const tt = new THREE.Vector3(...R.tgt), off = new THREE.Vector3(...R.cam).sub(tt), a = W / H; return tt.add(off.multiplyScalar(a < 1 ? 1.75 : a < 1.4 ? 1.25 : 1)); }
+  function setAct(i){
+    act = i;
+    pinsEl.querySelectorAll(".pin").forEach((p, j) => p.classList.toggle("on", j === i));
+    legend.querySelectorAll("li button").forEach((b, j) => b.classList.toggle("on", j === i));
+    if(i < 0){ card.classList.remove("on"); helper.visible = false; return; }
+    const h = hots[i];
+    card.innerHTML = `<span class="mono">${String(i + 1).padStart(2, "0")} · ${ROOMS3D[key].name}</span><b>${h.title}</b><ul>${h.lines.map(l => `<li>${l}</li>`).join("")}</ul>${h.note ? `<em>${h.note}</em>` : ""}`;
+    card.classList.add("on"); helper.box.copy(h.box).expandByScalar(.035); helper.visible = true;
+  }
+  stage.addEventListener("pointerover", e => { const p = e.target.closest(".pin"); if(p && lock < 0) setAct(+p.dataset.i); });
+  stage.addEventListener("pointerout", e => { if(e.target.closest(".pin") && lock < 0) setAct(-1); });
+  pinsEl.addEventListener("click", e => { const p = e.target.closest(".pin"); if(!p) return; const i = +p.dataset.i; lock = lock === i ? -1 : i; setAct(lock === -1 && matchMedia("(hover:none)").matches ? -1 : i); });
+  legend.addEventListener("pointerover", e => { const b = e.target.closest("li button"); if(b && lock < 0) setAct(+b.dataset.i); });
+  legend.addEventListener("pointerleave", () => { if(lock < 0) setAct(-1); });
+  legend.addEventListener("click", e => {
+    const b = e.target.closest("li button"); if(b){ const i = +b.dataset.i; lock = lock === i ? -1 : i; setAct(lock); return; }
+    if(e.target.closest("#vbook") && window.HV){ Object.assign(HV.state, ROOMS3D[key].book); HV.renderBook(); }
+  });
+  cv.addEventListener("pointermove", e => { const rc = cv.getBoundingClientRect(); ndc.set((e.clientX - rc.left) / rc.width * 2 - 1, -(e.clientY - rc.top) / rc.height * 2 + 1); hoverDirty = !dragging; if(down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) dragging = true; });
+  cv.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; dragging = false; });
+  cv.addEventListener("pointerup", () => {
+    if(!dragging){ const i = pick(); lock = i; setAct(i); }
+    down = null; dragging = false;
+  });
+  cv.addEventListener("pointerleave", () => { if(lock < 0) setAct(-1); });
+  ctr.addEventListener("start", () => { last = performance.now() / 1000; tw = null; });
+  function pick(){
+    ray.setFromCamera(ndc, cam);
+    const hit = ray.intersectObjects(hots.map(h => h.obj), true)[0]; if(!hit) return -1;
+    for(let o = hit.object; o; o = o.parent){ const i = hots.findIndex(h => h.obj === o); if(i >= 0) return i; }
+    return -1;
+  }
+  function zoom(f){
+    const off = cam.position.clone().sub(ctr.target), d0 = camFor(ROOMS3D[key]).distanceTo(new THREE.Vector3(...ROOMS3D[key].tgt));
+    off.setLength(clamp(off.length() * f, d0 * .5, d0 * 1.35));
+    tw = {fp:cam.position.clone(), ft:ctr.target.clone(), tp:ctr.target.clone().add(off), tt:ctr.target.clone(), t0:performance.now() / 1000, dur:.6};
+    last = performance.now() / 1000;
+  }
+  document.getElementById("zIn").onclick = () => zoom(.78);
+  document.getElementById("zOut").onclick = () => zoom(1.28);
+  document.getElementById("vtabs").addEventListener("click", e => { const b = e.target.closest("button"); if(b) build(b.dataset.r); });
+  addEventListener("hv:room", e => { if(ROOMS3D[e.detail]) build(e.detail); });
+
+  let vis = false;
+  size(); build("hall");
+  requestAnimationFrame(() => { cv.classList.add("on"); vload.classList.add("hide"); });
+
+  const yAxis = new THREE.Vector3(0, 1, 0);
+  function frame(){
+    requestAnimationFrame(frame);
+    const sr = stage.getBoundingClientRect(); vis = sr.bottom > -200 && sr.top < innerHeight + 200;
+    if(!vis || document.hidden) return;
+    const now = performance.now() / 1000;
+    room.children.forEach(c => { const k = clamp((now - builtAt - c.userData.delay) / .7, 0, 1); if(k < 1 || c.scale.x !== c.userData.s.x) c.scale.copy(c.userData.s).multiplyScalar(Math.max(.0001, RM ? 1 : easeBack(k))); });
+    if(!pinsEl.classList.contains("on") && now - builtAt > (RM ? 0 : 1.2 + room.children.length * .09)) pinsEl.classList.add("on");
+    if(tw){ const k = ease(clamp((now - tw.t0) / tw.dur, 0, 1)); cam.position.lerpVectors(tw.fp, tw.tp, k); ctr.target.lerpVectors(tw.ft, tw.tt, k); if(k >= 1){ tw = null; last = now; } }
+    else if(!RM && now - last > 3.5 && act < 0){
+      const az = ctr.getAzimuthalAngle(), want = home + Math.sin((now - last) * .22) * .5, off = cam.position.clone().sub(ctr.target);
+      off.applyAxisAngle(yAxis, (want - az) * .012); cam.position.copy(ctr.target).add(off);
+    }
+    ctr.update();
+    if(hoverDirty && lock < 0 && matchMedia("(hover:hover)").matches){ hoverDirty = false; const i = pick(); if(i !== act) setAct(i); cv.style.cursor = i >= 0 ? "pointer" : ""; }
+    if(helper.visible) helper.material.opacity = .55 + Math.sin(now * 5) * .3;
+    const pins = pinsEl.children;
+    for(let i = 0; i < hots.length; i++){
+      v.copy(hots[i].anchor).project(cam);
+      const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, off = v.z > 1 || x < 0 || x > W || y < 0 || y > H;
+      pins[i].style.transform = `translate(${x}px,${y}px)`; pins[i].classList.toggle("off", off);
+      if(i === act && innerWidth > 900){ const cw = card.offsetWidth, ch = card.offsetHeight, left = x + cw + 40 > W ? x - cw - 26 : x + 26; card.style.left = clamp(left, 12, W - cw - 12) + "px"; card.style.top = clamp(y - 24, 12, H - ch - 12) + "px"; }
+    }
+    comp.render();
+  }
+  frame();
+}
+
+if(glOK){
+  const st = document.getElementById("stage");
+  let started = false;
+  const tryTour = e => {
+    const want = e && e.type === "hv:room" ? e.detail : null;
+    if(started || (!want && st.getBoundingClientRect().top > innerHeight + 700)) return;
+    started = true; removeEventListener("scroll", tryTour);
+    try { initTour(); if(want) setTimeout(() => dispatchEvent(new CustomEvent("hv:room", {detail:want}))); } catch(e){ console.warn("tour 3D", e); document.getElementById("vload").textContent = "3D недоступен на этом устройстве"; }
+  };
+  addEventListener("scroll", tryTour, {passive:true}); addEventListener("hv:room", tryTour); tryTour();
+} else {
+  document.getElementById("vload").textContent = "3D недоступен на этом устройстве";
+}
+
+</script>
+</body>
+</html>
